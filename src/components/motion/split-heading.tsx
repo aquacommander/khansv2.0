@@ -1,12 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { lineReveal, viewport } from "@/lib/motion";
+import { EASE, lineReveal, viewport } from "@/lib/motion";
+
+const lineTransition = { duration: 0.85, ease: EASE };
 import { cn } from "@/lib/utils";
 
 /**
  * Renders a heading whose lines reveal from a clipping mask.
  * Pass an array of strings — each becomes a masked line.
+ *
+ * The heading itself is observed (not each line): a line starts translated
+ * out of its overflow-hidden mask, so it never intersects the viewport and
+ * would stay hidden forever if it were the observed element.
  */
 export function SplitHeading({
   lines,
@@ -17,8 +23,9 @@ export function SplitHeading({
   className?: string;
   as?: "h1" | "h2" | "h3";
 }) {
+  const MotionTag = motion[Tag];
   return (
-    <Tag className={cn(className)}>
+    <MotionTag className={cn(className)} initial="hidden" whileInView="visible" viewport={viewport}>
       {lines.map((line, i) => (
         <span
           key={i}
@@ -27,15 +34,12 @@ export function SplitHeading({
           <motion.span
             style={{ display: "block", willChange: "transform" }}
             variants={lineReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            transition={{ delay: i * 0.08 }}
+            transition={{ ...lineTransition, delay: i * 0.08 }}
           >
             {line}
           </motion.span>
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   );
 }
