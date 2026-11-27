@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { team } from "@/content/team";
 import { Eyebrow } from "@/components/ui/primitives";
 import { Reveal } from "@/components/motion/reveal";
@@ -50,15 +51,14 @@ export function About() {
           <div className="col-span-12 lg:col-span-9">
             <Reveal variant="blur">
               <blockquote className="heading-sub font-normal text-ink" style={{ lineHeight: 1.2, letterSpacing: "-0.02em" }}>
-                &ldquo;I started Khanstruct to build AI and software the way it should be
-                built — measured, reliable, and accountable to a real outcome. Every
-                engagement gets senior review, because that&apos;s the only way to ship
-                something that lasts.&rdquo;
+                &ldquo;I started {site.name} because every business deserves AI that
+                works today — not a pilot that stalls for a year. We ship agents in
+                weeks, measure the outcome, and stay accountable after launch.&rdquo;
               </blockquote>
               <div className="mt-6 flex items-center gap-4">
                 <span className="h-px w-10" style={{ background: "var(--accent)" }} />
                 <div>
-                  <span className="font-semibold tracking-[-0.02em]">Zain Khan</span>
+                  <span className="font-semibold tracking-[-0.02em]">{site.founder}</span>
                   <span className="label-system ml-3" style={{ color: "var(--accent)" }}>Founder</span>
                 </div>
               </div>

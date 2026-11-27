@@ -16,8 +16,8 @@ export function IntroSplash() {
 
   useEffect(() => {
     if (reduced) return;
-    if (sessionStorage.getItem("khanstruct-intro")) return;
-    sessionStorage.setItem("khanstruct-intro", "1");
+    if (sessionStorage.getItem("rightnow-intro")) return;
+    sessionStorage.setItem("rightnow-intro", "1");
     setActive(true);
     document.documentElement.classList.add("no-scroll");
   }, [reduced]);

@@ -35,7 +35,7 @@ export function BuildLoop() {
         <div className="page-grid items-end mb-14 md:mb-16">
           <div className="col-span-12 lg:col-span-7">
             <Reveal variant="left">
-              <Eyebrow label="The Khanstruct BuildLoop" index="Process / 03" dark tone="var(--accent-3)" />
+              <Eyebrow label="The RightNow BuildLoop" index="Process / 03" dark tone="var(--accent-3)" />
             </Reveal>
             <div className="mt-7">
               <SplitHeading as="h2" className="heading-section" lines={["A loop, not a hand-off."]} />

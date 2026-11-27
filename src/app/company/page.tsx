@@ -11,7 +11,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Company",
   description:
-    "A studio, not an agency. How Khanstruct works, what we believe, and who's behind the work.",
+    "A studio, not an agency. How RightNow works, what we believe, and who's behind the work.",
 };
 
 export default function CompanyPage() {

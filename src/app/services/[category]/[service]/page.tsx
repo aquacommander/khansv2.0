@@ -13,12 +13,12 @@ export function generateStaticParams() {
   );
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { category: string; service: string };
-}): Metadata {
-  const found = getService(params.category, params.service);
+  params: Promise<{ category: string; service: string }>;
+}): Promise<Metadata> {
+  const found = getService((await params).category, (await params).service);
   if (!found) return {};
   return {
     title: `${found.service.title} — ${found.category!.title}`,
@@ -26,12 +26,12 @@ export function generateMetadata({
   };
 }
 
-export default function ServicePage({
+export default async function ServicePage({
   params,
 }: {
-  params: { category: string; service: string };
+  params: Promise<{ category: string; service: string }>;
 }) {
-  const found = getService(params.category, params.service);
+  const found = getService((await params).category, (await params).service);
   if (!found) notFound();
   const { category, service } = found;
   const related = category!.services.filter((s) => s.slug !== service.slug);
@@ -59,7 +59,7 @@ export default function ServicePage({
                 <div className="space-y-5 body-large text-[1.05rem]">
                   <p>
                     Every {service.title.toLowerCase()} engagement runs through the
-                    Khanstruct BuildLoop — discovery, mapping, and design before a
+                    RightNow BuildLoop — discovery, mapping, and design before a
                     line of production code, then incremental delivery with weekly
                     demonstrations.
                   </p>

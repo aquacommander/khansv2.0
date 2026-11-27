@@ -11,22 +11,24 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const p = projects.find((x) => x.slug === params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   return { title: p.title, description: p.summary };
 }
 
-export default function ProjectPage({
+export default async function ProjectPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const p = projects.find((x) => x.slug === params.slug);
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
 
   const meta = [
@@ -73,7 +75,7 @@ export default function ProjectPage({
                 {p.summary}
               </p>
               <p className="body-large mt-8 text-[1.05rem]">
-                Delivered through the Khanstruct BuildLoop — discovery and mapping,
+                Delivered through the RightNow BuildLoop — discovery and mapping,
                 incremental build with weekly demonstrations, evaluation and
                 observability at launch, and a documented handover to the team that
                 runs it today.

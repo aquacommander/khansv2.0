@@ -5,7 +5,7 @@ export interface ProcessStep {
   artifact: string;
 }
 
-// The Khanstruct BuildLoop — a repeatable operating process.
+// The RightNow BuildLoop — a repeatable operating process.
 export const buildLoop: ProcessStep[] = [
   {
     index: "01",

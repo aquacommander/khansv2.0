@@ -1,3 +1,4 @@
+import { site } from "./site";
 import { industries } from "./industries";
 import { demos } from "./demos";
 import { companyPages } from "./company";
@@ -70,6 +71,6 @@ export const navMenus: NavMenu[] = [
     href: "/company",
     type: "columns",
     intro: { eyebrow: "Company", title: "A studio, not an agency.", viewAll: { label: "About us", href: "/company/about" } },
-    links: companyPages.map((p) => ({ label: p.title.replace("The ", "").replace("Khanstruct ", ""), href: `/company/${p.slug}`, blurb: p.tagline })),
+    links: companyPages.map((p) => ({ label: p.title.replace("The ", "").replace(`${site.name} `, ""), href: `/company/${p.slug}`, blurb: p.tagline })),
   },
 ];

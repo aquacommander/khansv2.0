@@ -7,7 +7,7 @@ import { pad } from "@/lib/utils";
 
 const MESSAGES = [
   "system.init()",
-  `booting → /khanstruct ${site.version}`,
+  `booting → /rightnow ${site.version}`,
   "loading models…",
   "compiling interface…",
   "ready.",
@@ -20,9 +20,9 @@ export function BootSequence() {
   const [msg, setMsg] = useState(0);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem("khanstruct-intro");
+    const seen = sessionStorage.getItem("rightnow-intro");
     if (seen || reduced) return;
-    sessionStorage.setItem("khanstruct-intro", "1");
+    sessionStorage.setItem("rightnow-intro", "1");
     setActive(true);
     document.documentElement.classList.add("no-scroll");
 

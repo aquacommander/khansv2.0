@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div className="page-grid gap-y-14">
           {/* Brand + signal */}
           <div className="col-span-12 lg:col-span-6">
-            <Logo onDark className="h-9 mb-6" />
+            <Logo onDark className="h-9 mb-6 text-2xl" />
             <p className="body-large max-w-md" style={{ color: "var(--inverse-muted)" }}>
               {site.tagline} A studio building AI systems, data platforms, and
               software that hold up in production.

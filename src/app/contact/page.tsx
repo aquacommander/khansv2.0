@@ -99,7 +99,7 @@ export default function ContactPage() {
 
           <div className="relative h-[380px] md:h-[460px] overflow-hidden rounded-2xl border border-line mt-14">
             <iframe
-              title={`Khanstruct studio — ${site.location.address}`}
+              title={`RightNow studio — ${site.location.address}`}
               src={`https://maps.google.com/maps?q=${site.location.lat},${site.location.lng}&z=15&hl=en&output=embed`}
               className="absolute inset-0 h-full w-full"
               style={{ border: 0 }}

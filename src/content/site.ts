@@ -1,33 +1,39 @@
+/**
+ * Brand + contact details for RightNow.
+ * Values marked TODO are placeholders — search the repo for "TODO(brand)"
+ * to find every value that still needs a real answer.
+ */
 export const site = {
-  name: "Khanstruct",
-  legalName: "Khanstruct LLC",
-  tagline: "Engineering intelligence into the everyday.",
+  name: "RightNow", // TODO(brand): confirm spelling (RightNow / rightnow / RIGHTNOW)
+  legalName: "RightNow AI LLC", // TODO(brand): legal entity name
+  tagline: "AI agents that work for you — right now.", // TODO(brand)
   description:
-    "Khanstruct is a studio building production-grade AI systems, data platforms, and software products — designed, measured, and shipped with senior engineering review.",
-  founder: "Zain Khan",
-  version: "v2.0",
-  availability: "Available · Q4 2026",
-  email: "zain@thekhanstruct.com",
-  phone: "+1 (918) 555-0142",
+    "RightNow is an AI agency that designs, builds, and runs AI agents, automations, and intelligent software for businesses — shipped fast, measured, and supported in production.",
+  founder: "Founder Name", // TODO(brand): founder's full name
+  version: "v1.0",
+  availability: "Available · Q1 2027", // TODO(brand)
+  email: "hello@rightnow.example", // TODO(brand): real inbox
+  phone: "+1 (555) 010-0000", // TODO(brand)
   location: {
-    city: "Tulsa",
-    region: "Oklahoma, USA",
-    address: "108 E Reconciliation Way, Tulsa, OK 74103",
-    timezone: "America/Chicago",
-    station: "Downtown / Greenwood District",
-    coordinates: "36.1560° N, 95.9928° W",
-    lat: 36.156,
-    lng: -95.9928,
+    city: "Your City", // TODO(brand)
+    region: "Region, Country", // TODO(brand)
+    address: "123 Placeholder St, Your City", // TODO(brand)
+    timezone: "America/New_York", // TODO(brand): IANA timezone for the clock
+    station: "Remote-first", // TODO(brand)
+    coordinates: "40.7128° N, 74.0060° W", // TODO(brand)
+    lat: 40.7128,
+    lng: -74.006,
   },
-  url: "https://khanstruct.com",
+  url: "https://rightnow.example", // TODO(brand): production domain
 } as const;
 
 /** Social profiles shown in the footer. Update the handles to the real ones. */
 export const socials = [
-  { key: "x", label: "X", href: "https://x.com/khanstruct" },
-  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/khanstruct" },
-  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/khanstruct" },
-  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@khanstruct" },
+  // TODO(brand): replace with real handles
+  { key: "x", label: "X", href: "https://x.com/rightnow" },
+  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/rightnow" },
+  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/rightnow" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@rightnow" },
 ] as const;
 
 export type SocialKey = (typeof socials)[number]["key"];

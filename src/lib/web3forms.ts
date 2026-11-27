@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 /**
  * Web3Forms delivery — runs in the BROWSER.
  *
@@ -45,7 +46,7 @@ async function submitToKey(key: string, p: LeadPayload): Promise<{ ok: boolean; 
       body: JSON.stringify({
         access_key: key,
         subject: p.subject,
-        from_name: `Khanstruct — ${p.name}`,
+        from_name: `${site.name} — ${p.name}`,
         name: p.name,
         email: p.replyTo,
         message: p.message,

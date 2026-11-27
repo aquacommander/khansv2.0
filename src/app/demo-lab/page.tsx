@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Demo Lab",
   description:
-    "Working demonstrations of the systems Khanstruct builds — document AI, RAG knowledge bases, secure portals, and workflow automation.",
+    "Working demonstrations of the systems RightNow builds — document AI, RAG knowledge bases, secure portals, and workflow automation.",
 };
 
 export default function DemoLabPage() {

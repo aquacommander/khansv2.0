@@ -13,22 +13,22 @@ export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const ind = getIndustry(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const ind = getIndustry((await params).slug);
   if (!ind) return {};
   return { title: `${ind.title} — Industries`, description: ind.description };
 }
 
-export default function IndustryPage({
+export default async function IndustryPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const ind = getIndustry(params.slug);
+  const ind = getIndustry((await params).slug);
   if (!ind) notFound();
   const art = industryArt[ind.slug];
   const others = industries.filter((i) => i.slug !== ind.slug).slice(0, 6);

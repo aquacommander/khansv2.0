@@ -9,6 +9,9 @@ export interface Project {
   summary: string;
 }
 
+// TODO(launch): these case studies were inherited from the previous site and are
+// NOT RightNow projects. Replace with real client work (or clearly labelled
+// concept demos) before going live.
 export const projects: Project[] = [
   {
     index: "01",
@@ -26,7 +29,7 @@ export const projects: Project[] = [
     slug: "cardinal-vision",
     title: "Cardinal Vision Platform",
     industry: "Manufacturing",
-    location: "Tulsa, US",
+    location: "Austin, US",
     classification: "Computer Vision",
     year: 2025,
     summary:
@@ -70,7 +73,7 @@ export const projects: Project[] = [
     slug: "northwind-analytics",
     title: "Northwind Analytics",
     industry: "Retail",
-    location: "Oklahoma City, US",
+    location: "Denver, US",
     classification: "Data Engineering",
     year: 2024,
     summary:

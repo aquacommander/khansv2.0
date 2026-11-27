@@ -3,7 +3,6 @@ import "@/styles/globals.css";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { IntroSplash } from "@/components/motion/intro-splash";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <IntroSplash />
+        {/* TODO(brand): re-enable <IntroSplash /> once a RightNow intro video exists at public/media/intro.mp4 */}
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

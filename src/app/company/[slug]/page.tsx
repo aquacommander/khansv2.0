@@ -15,22 +15,22 @@ export function generateStaticParams() {
   return companyPages.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const page = getCompanyPage(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const page = getCompanyPage((await params).slug);
   if (!page) return {};
   return { title: page.title, description: page.lead };
 }
 
-export default function CompanySubPage({
+export default async function CompanySubPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const page = getCompanyPage(params.slug);
+  const page = getCompanyPage((await params).slug);
   if (!page) notFound();
   const art = companyArt[page.slug];
   const others = companyPages.filter((p) => p.slug !== page.slug);

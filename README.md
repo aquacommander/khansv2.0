@@ -1,13 +1,28 @@
+# RightNow
 
-A clean-room, architecturally-equivalent agency website in the editorial /
-engineering-console style: a multi-layered studio platform with a service
-taxonomy, productized engagements, a proof-layer Demo Lab, a work archive, and a
-precise conversion path. All content, branding, and media are original to
-Khanstruct.
+The website and (soon) client platform for **RightNow**, an AI agency that
+designs, builds, and runs AI agents and automations for businesses.
+
+## Before launch: fill in the placeholders
+
+Every placeholder is tagged in the code. Find them all with:
+
+```bash
+grep -rn "TODO(brand)\|TODO(launch)" src .env.example
+```
+
+- **Brand & contact** (`src/content/site.ts`): name spelling, legal name, tagline,
+  founder, email, phone, address, timezone, domain, socials.
+- **Team** (`src/content/team.ts`): real names, roles, bios, photos.
+- **Logo** (`src/components/ui/logo.tsx`): currently a text wordmark.
+- **Intro video** (`src/app/layout.tsx`): disabled until a RightNow intro exists.
+- **Stats & case studies** (`src/content/stack.ts`, `src/content/work.ts`):
+  inherited from the previous site, so replace them before going live.
+- **Env** (`.env.example`): lead inbox and sender addresses.
 
 ## Stack
 
-- **Next.js 14** (App Router) · **React 18** · **TypeScript** (strict)
+- **Next.js 16** (App Router) · **React 19** · **TypeScript** (strict)
 - **Tailwind CSS** + CSS variables (design tokens)
 - **Framer Motion** — boot sequence, line reveals, scroll choreography
 - Content-driven — every page reads from typed data in `src/content/`

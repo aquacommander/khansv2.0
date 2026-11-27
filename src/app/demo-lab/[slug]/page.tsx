@@ -15,12 +15,12 @@ export function generateStaticParams() {
   return demos.map((d) => ({ slug: d.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const d = getDemo(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const d = getDemo((await params).slug);
   if (!d) return {};
   return {
     title: `${d.name} · Demo Lab`,
@@ -28,8 +28,8 @@ export function generateMetadata({
   };
 }
 
-export default function DemoPage({ params }: { params: { slug: string } }) {
-  const demo = getDemo(params.slug);
+export default async function DemoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const demo = getDemo((await params).slug);
   if (!demo) notFound();
 
   return (

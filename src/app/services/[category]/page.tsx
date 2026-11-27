@@ -13,22 +13,22 @@ export function generateStaticParams() {
   return serviceCategories.map((c) => ({ category: c.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { category: string };
-}): Metadata {
-  const cat = getCategory(params.category);
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const cat = getCategory((await params).category);
   if (!cat) return {};
   return { title: cat.title, description: cat.description };
 }
 
-export default function CategoryPage({
+export default async function CategoryPage({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }) {
-  const cat = getCategory(params.category);
+  const cat = getCategory((await params).category);
   if (!cat) notFound();
 
   const others = serviceCategories.filter((c) => c.slug !== cat.slug);

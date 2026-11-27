@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "What We Build",
   description:
-    "Khanstruct builds across ten technical disciplines — AI, product, data, cloud, and more — all to a single production standard.",
+    "RightNow builds across ten technical disciplines — AI, product, data, cloud, and more — all to a single production standard.",
 };
 
 export default function ServicesPage() {

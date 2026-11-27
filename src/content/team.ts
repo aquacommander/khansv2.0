@@ -1,40 +1,39 @@
 export interface Member {
   name: string;
   role: string;
-  image: string;
+  /** Path under /public. Omit to show an initials avatar instead. */
+  image?: string;
   bio: string;
   founder?: boolean;
   tone: string;
 }
 
+// TODO(brand): replace with the real RightNow team (name, role, bio, photo).
+// Drop photos into public/media/team/<name>.jpg and set `image`.
 export const team: Member[] = [
   {
-    name: "Zain Khan",
-    role: "Founder · Principal Engineer",
-    image: "/media/team/zain.jpg",
-    bio: "Sets the engineering standard and reviews every system that ships under the Khanstruct name.",
+    name: "Founder Name",
+    role: "Founder · CEO",
+    bio: "Sets the direction and personally reviews every AI system RightNow ships.",
     founder: true,
     tone: "var(--accent)",
   },
   {
-    name: "Keiichiro Suyama",
-    role: "DevOps, AI & Backend Engineer",
-    image: "/media/team/suyama.jpg",
-    bio: "Builds the AI systems, backends, and infrastructure — from model pipelines to production deploys.",
+    name: "Team Member",
+    role: "AI & Backend Engineer",
+    bio: "Builds the agents, model pipelines, and backends that power client systems.",
     tone: "var(--accent-2)",
   },
   {
-    name: "Akram",
+    name: "Team Member",
     role: "Frontend Engineer & Designer",
-    image: "/media/team/akram.jpg",
-    bio: "Turns systems into interfaces people want to use — design, front-end craft, and interaction.",
+    bio: "Turns AI systems into interfaces people actually want to use.",
     tone: "var(--accent-4)",
   },
   {
-    name: "Charles Penn",
-    role: "Network Administrator & Data Engineer",
-    image: "/media/team/charles.jpg",
-    bio: "Keeps the data flowing and the network solid — pipelines, warehousing, and reliable infrastructure.",
+    name: "Team Member",
+    role: "Data & Infrastructure Engineer",
+    bio: "Keeps data flowing and infrastructure reliable — pipelines, warehousing, and deploys.",
     tone: "var(--accent-3)",
   },
 ];

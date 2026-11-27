@@ -68,21 +68,21 @@ export function Hero() {
             <span className="h-1.5 w-1.5 rounded-full pulse-dot" style={{ background: "var(--status)" }} />
             {site.availability}
           </span>
-          <span>AI · Software · Data Studio</span>
+          <span>AI Agency · Agents · Automation</span>
           <span className="hidden sm:inline" style={{ color: "var(--inverse-muted)" }}>
-            Est. {site.location.city} — {site.version} · Operational
+            Est. 2026 — {site.version} · Operational
           </span>
         </motion.div>
 
         {/* Display headline */}
         <h1 className="heading-display">
-          <Masked i={0}>ENGINEERING</Masked>
+          <Masked i={0}>AI AGENTS,</Masked>
           <Masked i={1}>
             <span className="italic-accent" style={{ fontWeight: 400, color: "var(--accent)" }}>
-              intelligence
+              that deliver
             </span>
           </Masked>
-          <Masked i={2}>AT SCALE.</Masked>
+          <Masked i={2}>RIGHT NOW.</Masked>
         </h1>
 
         {/* Positioning + actions */}
@@ -94,9 +94,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
           >
             <p className="body-large" style={{ color: "rgba(243,242,238,0.82)" }}>
-              Khanstruct builds production-grade AI systems, autonomous agents,
-              and decision platforms — designed, measured, and shipped by senior
-              engineers.
+              {site.name} designs, builds, and runs AI agents and automations for
+              your business — live in weeks, measured on real outcomes, and
+              supported in production.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <ButtonLink href="/start" variant="accent">

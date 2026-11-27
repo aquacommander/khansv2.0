@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Selected Work",
   description:
-    "A selection of systems Khanstruct has shipped to production across AI, data, and software.",
+    "A selection of systems RightNow has shipped to production across AI, data, and software.",
 };
 
 export default function WorkPage() {

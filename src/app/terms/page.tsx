@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "The terms that govern use of the Khanstruct website.",
+  description: "The terms that govern use of the RightNow website.",
 };
 
 const sections = [
@@ -13,7 +13,7 @@ const sections = [
   },
   {
     h: "Intellectual property",
-    p: "The Khanstruct name, brand, copy, and original media on this site are our property. Don't reproduce them without permission.",
+    p: "The RightNow name, brand, copy, and original media on this site are our property. Don't reproduce them without permission.",
   },
   {
     h: "Engagements",

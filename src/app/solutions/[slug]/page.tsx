@@ -10,22 +10,22 @@ export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const s = getSolution(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const s = getSolution((await params).slug);
   if (!s) return {};
   return { title: `${s.title} — ${s.type}`, description: s.outcome };
 }
 
-export default function SolutionPage({
+export default async function SolutionPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const s = getSolution(params.slug);
+  const s = getSolution((await params).slug);
   if (!s) notFound();
 
   return (

@@ -11,7 +11,7 @@ import { site } from "@/content/site";
  *   2. otherwise          → log the lead so it is never lost
  */
 
-export const LEAD_INBOX = process.env.LEAD_INBOX || site.email; // zain@thekhanstruct.com
+export const LEAD_INBOX = process.env.LEAD_INBOX || site.email; 
 
 export type DeliveryResult = { delivered: boolean; via: string; error?: string };
 
@@ -35,7 +35,7 @@ export async function sendLeadEmail({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: process.env.LEAD_FROM || "Khanstruct <onboarding@resend.dev>",
+          from: process.env.LEAD_FROM || `${site.name} <onboarding@resend.dev>`,
           to: [LEAD_INBOX],
           subject,
           text: body,

@@ -198,7 +198,7 @@ function paint(variant: ArtVariant, seed: string, tone: string) {
 
 export function AbstractMedia({
   variant = "grid",
-  seed = "khanstruct",
+  seed = "rightnow",
   tone = "#4f7d59",
   src,
   alt,

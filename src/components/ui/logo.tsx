@@ -1,8 +1,10 @@
 import { cn } from "@/lib/utils";
+import { site } from "@/content/site";
 
 /**
- * Khanstruct logo. The source art is light (for dark surfaces); on light
- * surfaces we darken it with a filter so it stays legible.
+ * RightNow wordmark — a text logo with a live "status" dot.
+ * TODO(brand): swap for real logo art. To use an image instead, render
+ * <img src="/media/logo.svg" alt={site.name} /> here; callers size it via `className` (height).
  */
 export function Logo({
   onDark = false,
@@ -12,13 +14,22 @@ export function Logo({
   className?: string;
 }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/media/logo.png"
-      alt="Khanstruct"
-      className={cn("w-auto select-none", className)}
-      style={onDark ? undefined : { filter: "brightness(0)" }}
-      draggable={false}
-    />
+    <span
+      className={cn(
+        "inline-flex h-6 items-center gap-1.5 select-none font-semibold leading-none tracking-[-0.04em]",
+        className,
+      )}
+      style={{ color: onDark ? "#fff" : "var(--ink, #0b0b0c)" }}
+      aria-label={site.name}
+    >
+      <span className="text-[1.35em]" aria-hidden="true">
+        {site.name}
+      </span>
+      <span
+        className="h-[0.35em] w-[0.35em] min-h-[6px] min-w-[6px] rounded-full pulse-dot"
+        style={{ background: "var(--accent)" }}
+        aria-hidden="true"
+      />
+    </span>
   );
 }
