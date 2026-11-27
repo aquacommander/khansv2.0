@@ -31,9 +31,9 @@ export const techStack: StackGroup[] = [
 ];
 
 export const heroMetrics = [
-  // TODO(launch): these stats were inherited from the previous site. Replace with
-  // RightNow's real numbers (or remove the row) before going live.
-  { value: "40+", label: "Systems shipped to production" },
-  { value: "99.9%", label: "Median production uptime" },
-  { value: "100%", label: "Senior engineering review" },
+  // Commitments, not track record. Once you have real results, you can swap
+  // these for measured numbers (e.g. "12 agents in production").
+  { value: "2 wks", label: "To a working proof-of-concept" },
+  { value: "Weekly", label: "Working software demos" },
+  { value: "1 day", label: "Reply to every enquiry" },
 ];

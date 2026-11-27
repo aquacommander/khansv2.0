@@ -6,14 +6,15 @@ import { buildLoop } from "@/content/process";
 import { companyPages } from "@/content/company";
 import { industries } from "@/content/industries";
 import { demos } from "@/content/demos";
+import { foundingProgram, projects } from "@/content/work";
 
 /**
  * The "Ask RightNow" knowledge base: the site's own content, turned into
  * plain-text documents Claude answers from (with citations).
  *
- * Deliberately excluded: case studies (content/work.ts) and headline stats
- * (content/stack.ts heroMetrics). They are placeholders inherited from the
- * previous site; add them here once they are real RightNow results.
+ * Case studies come from content/work.ts. While it is empty, the assistant
+ * learns the Founding Client Program instead, so "who have you worked with?"
+ * gets an honest answer.
  */
 interface KnowledgeDoc {
   title: string;
@@ -72,6 +73,24 @@ function buildDocs(): KnowledgeDoc[] {
     text: industries
       .map((i) => `${i.title}: ${i.description} Typical needs: ${i.needs.join(", ")}.`)
       .join("\n"),
+  });
+
+  docs.push({
+    title: "Clients and case studies",
+    text:
+      projects.length > 0
+        ? projects
+            .map((p) => `${p.title} (${p.classification}, ${p.industry}, ${p.year}): ${p.summary}`)
+            .join("\n")
+        : [
+            `${site.name} is a new agency and has no published case studies yet. We don't name clients or quote results we can't back up.`,
+            foundingProgram.intro,
+            `Founding Client Program (${foundingProgram.spots} spots). What founding clients get: ${foundingProgram.perks
+              .map((x) => `${x.title}: ${x.body}`)
+              .join(" ")}`,
+            `What we ask in return: ${foundingProgram.ask.join(" ")}`,
+            `To apply, start at ${site.url}/start. Until then, the live Demo Lab demos show what we build.`,
+          ].join("\n\n"),
   });
 
   docs.push({

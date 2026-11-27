@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/work";
-import { projectArt } from "@/content/media";
+import { defaultProjectArt } from "@/content/media";
 import { AbstractMedia } from "@/components/ui/abstract-media";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProjectCTA } from "@/components/sections/project-cta";
 import { Reveal } from "@/components/motion/reveal";
+
+// Only the case studies in content/work.ts exist; anything else is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -51,7 +54,7 @@ export default async function ProjectPage({
       <div className="shell pb-24 md:pb-32">
         <Reveal>
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line mb-16">
-            <AbstractMedia {...projectArt[p.slug]} seed={p.slug} alt={p.title} />
+            <AbstractMedia {...(p.art ?? defaultProjectArt)} seed={p.slug} alt={p.title} />
             <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to top, rgba(12,13,9,0.72), rgba(12,13,9,0) 45%)" }} />
             <span className="absolute bottom-6 left-6 label-system" style={{ color: "rgba(243,242,238,0.9)" }}>
               {p.title} — production system

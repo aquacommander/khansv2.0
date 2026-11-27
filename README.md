@@ -8,7 +8,7 @@ designs, builds, and runs AI agents and automations for businesses.
 Every placeholder is tagged in the code. Find them all with:
 
 ```bash
-grep -rn "TODO(brand)\|TODO(launch)" src .env.example
+grep -rn "TODO(brand)" src .env.example
 ```
 
 - **Brand & contact** (`src/content/site.ts`): name spelling, legal name, tagline,
@@ -16,8 +16,12 @@ grep -rn "TODO(brand)\|TODO(launch)" src .env.example
 - **Team** (`src/content/team.ts`): real names, roles, bios, photos.
 - **Logo** (`src/components/ui/logo.tsx`): currently a text wordmark.
 - **Intro video** (`src/app/layout.tsx`): disabled until a RightNow intro exists.
-- **Stats & case studies** (`src/content/stack.ts`, `src/content/work.ts`):
-  inherited from the previous site, so replace them before going live.
+- **Founding Client Program** (`src/content/work.ts`): number of spots and the
+  offer. Shown on the home page and `/work` until you add real case studies.
+- **Case studies** (`src/content/work.ts`): add real projects (with the client's
+  permission) to the `projects` list. The site switches from the founding-client
+  section to case studies automatically. Hero stats (`src/content/stack.ts`) are
+  commitments; swap in measured numbers once you have them.
 - **Env** (`.env.example`): lead inbox and sender addresses.
 
 ## Stack

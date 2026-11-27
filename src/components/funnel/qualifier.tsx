@@ -321,7 +321,7 @@ function Field({ label, value, onChange, type = "text", optional }: { label: str
 function Complete({ recommended, name }: { recommended: string; name: string }) {
   const s = getSolution(recommended);
   const steps = [
-    "We read your answers and check them against what we've built before.",
+    "We read your answers and work out the simplest system that would solve it.",
     "You get a reply within one business day — from an engineer, not a bot.",
     "If it's a fit, we scope the engagement below and send a fixed plan.",
   ];

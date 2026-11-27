@@ -41,7 +41,7 @@ export const companyPages: CompanyPage[] = [
     slug: "team",
     title: "Team",
     tagline: "The humans",
-    lead: "Senior engineers who have shipped and operated real systems — and review every line that ships under our name.",
+    lead: "A small, senior team that reviews every line that ships under our name.",
     body: [
       "We keep the team small and senior on purpose. There's no layer of junior handoffs between you and the people building your system.",
       "Every engagement gets senior engineering review, and the person who designs your architecture is the person who builds it.",

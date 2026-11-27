@@ -30,15 +30,9 @@ export const demoArt: Record<string, Art> = {
   "workflow-automation": { variant: "orbit", tone: "#8a7d5f", src: "/media/demos/workflow-automation.jpg" },
 };
 
-// Project visuals
-export const projectArt: Record<string, Art> = {
-  "meridian-intake": { variant: "strata", tone: "#6a7d7d", src: "/media/work/meridian-intake.jpg" },
-  "cardinal-vision": { variant: "lens", tone: "#8a6f6f", src: "/media/work/cardinal-vision.jpg" },
-  "atlas-knowledge": { variant: "circuit", tone: "#5f6f8a", src: "/media/work/atlas-knowledge.jpg" },
-  "harbor-routing": { variant: "orbit", tone: "#8a7d5f", src: "/media/work/harbor-routing.jpg" },
-  "verdant-portal": { variant: "matrix", tone: "#4f7d59", src: "/media/work/verdant-portal.jpg" },
-  "northwind-analytics": { variant: "bars", tone: "#5f758a", src: "/media/work/northwind-analytics.jpg" },
-};
+// Project visuals: set `art` on each project in content/work.ts. This is the
+// fallback for projects without one.
+export const defaultProjectArt: Art = { variant: "strata", tone: "#6a7d7d" };
 
 // Industry visuals
 export const industryArt: Record<string, Art> = {

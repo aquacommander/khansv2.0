@@ -1,27 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/content/work";
-import { projectArt } from "@/content/media";
+import { defaultProjectArt } from "@/content/media";
+import { FoundingClients } from "@/components/sections/founding-clients";
 import { AbstractMedia } from "@/components/ui/abstract-media";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProjectCTA } from "@/components/sections/project-cta";
 import { Arrow } from "@/components/ui/primitives";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description:
-    "A selection of systems RightNow has shipped to production across AI, data, and software.",
-};
+const hasWork = projects.length > 0;
+
+export const metadata: Metadata = hasWork
+  ? {
+      title: "Client Work",
+      description: "Systems RightNow has built for clients across AI, data, and software.",
+    }
+  : {
+      title: "Work & Founding Clients",
+      description:
+        "RightNow is a new AI agency. Try our live AI demos, see exactly how we work, and apply to be one of our founding clients.",
+    };
 
 export default function WorkPage() {
+  if (!hasWork) {
+    return (
+      <>
+        <PageHeader
+          eyebrow="Work"
+          index="Work"
+          titleLines={["Our first case", "studies start here."]}
+          lead="RightNow is new, so instead of borrowed logos or made-up numbers, here's what you can check for yourself today, and how we'll earn our case studies with our first clients."
+        />
+        <FoundingClients index="Proof" />
+        <ProjectCTA />
+      </>
+    );
+  }
+
   return (
     <>
       <PageHeader
-        eyebrow="Selected deployments"
+        eyebrow="Client work"
         index="Work"
-        titleLines={["Systems running", "in production."]}
-        lead="A selection of what we've shipped. Every engagement is measured, documented, and handed over to the teams that run it."
+        titleLines={["Systems our", "clients run on."]}
+        lead="Every engagement is measured, documented, and handed over to the team that runs it."
       />
 
       <div className="shell pb-24 md:pb-32">
@@ -43,7 +66,7 @@ export default function WorkPage() {
                 <span className="col-span-2 md:col-span-1 label-system">{p.index}</span>
                 <span className="col-span-10 md:col-span-4 text-lg md:text-2xl font-semibold tracking-[-0.02em] flex items-center gap-4">
                   <span className="relative h-11 w-16 overflow-hidden rounded-md shrink-0 border border-line">
-                    <AbstractMedia {...projectArt[p.slug]} seed={p.slug} alt={p.title} />
+                    <AbstractMedia {...(p.art ?? defaultProjectArt)} seed={p.slug} alt={p.title} />
                   </span>
                   {p.title}
                   <Arrow className="opacity-0 -translate-x-1 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0" />

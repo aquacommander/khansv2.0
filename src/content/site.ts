@@ -61,7 +61,7 @@ export const footerColumns = [
       { label: "What We Build", href: "/services" },
       { label: "Solutions", href: "/solutions" },
       { label: "Demo Lab", href: "/demo-lab" },
-      { label: "Selected Work", href: "/work" },
+      { label: "Work", href: "/work" },
       { label: "Contact", href: "/contact" },
     ],
   },

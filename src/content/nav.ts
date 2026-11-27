@@ -45,11 +45,11 @@ export const navMenus: NavMenu[] = [
     label: "Work",
     href: "/work",
     type: "columns",
-    intro: { eyebrow: "Work", title: "Systems running in production.", viewAll: { label: "View archive", href: "/work" } },
+    intro: { eyebrow: "Work", title: "Proof you can check today.", viewAll: { label: "See our work", href: "/work" } },
     links: [
-      { label: "Case Studies", href: "/work", blurb: "Selected client work" },
-      { label: "Solution Blueprints", href: "/solutions", blurb: "Reusable architectures" },
-      { label: "Results & Outcomes", href: "/work", blurb: "What we've moved" },
+      { label: "Live AI Demos", href: "/demo-lab/rag-knowledge-base", blurb: "Try our AI right now" },
+      { label: "Founding Clients", href: "/work#founding-clients", blurb: "Limited spots, founding rate" },
+      { label: "How We Work", href: "/company/buildloop", blurb: "The seven-step BuildLoop" },
     ],
   },
   {
