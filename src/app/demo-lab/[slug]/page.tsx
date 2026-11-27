@@ -10,6 +10,7 @@ import { Arrow, ButtonLink, Eyebrow } from "@/components/ui/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { FAQAccordion } from "@/components/ui/accordion";
+import { LiveDemo } from "@/components/demo/live-demo";
 
 export function generateStaticParams() {
   return demos.map((d) => ({ slug: d.slug }));
@@ -52,9 +53,15 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
             <Reveal>
               <p className="body-large">{demo.intro}</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <ButtonLink href="/start" variant="solid">
-                  Request a walkthrough
-                </ButtonLink>
+                {demo.live ? (
+                  <ButtonLink href="#try-it" variant="accent">
+                    Try it live
+                  </ButtonLink>
+                ) : (
+                  <ButtonLink href="/start" variant="solid">
+                    Request a walkthrough
+                  </ButtonLink>
+                )}
                 <ButtonLink href="/demo-lab">Back to lab</ButtonLink>
               </div>
             </Reveal>
@@ -82,6 +89,24 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
           </div>
         </Reveal>
       </div>
+
+      {/* Live demo */}
+      {demo.live && (
+        <section id="try-it" className="shell pb-24 md:pb-32 scroll-mt-[calc(var(--header-h)+2rem)]">
+          <Reveal>
+            <Eyebrow label="Try it live" index="Live" tone="var(--accent-3)" />
+          </Reveal>
+          <div className="page-grid mt-8 mb-10">
+            <div className="col-span-12 lg:col-span-5">
+              <h2 className="heading-sub">{demo.live.heading}</h2>
+            </div>
+            <div className="col-span-12 lg:col-start-7 lg:col-span-6 mt-4 lg:mt-0">
+              <p className="body-large">{demo.live.intro}</p>
+            </div>
+          </div>
+          <LiveDemo config={demo.live} />
+        </section>
+      )}
 
       {/* 01 The idea */}
       <section className="bg-surface">

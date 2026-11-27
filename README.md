@@ -108,6 +108,32 @@ real engagement**.
 - **Analytics** — emits `funnel_open`, `funnel_step`, `funnel_submit` via
   [`src/lib/analytics.ts`](src/lib/analytics.ts) (a silent no-op until GA4 is wired).
 
+## Live AI demos
+
+Two Demo Lab pages have a working chat, powered by Claude (`claude-opus-5-5`):
+
+- **/demo-lab/rag-knowledge-base — "Ask RightNow".** Answers questions from the
+  site's own content (services, engagements, process, industries), with cited
+  sources. The knowledge base is built in
+  [`src/lib/ai/knowledge.ts`](src/lib/ai/knowledge.ts) and updates automatically
+  when `src/content/*` changes. Case studies and stats are left out until they're real.
+- **/demo-lab/ai-document-assistant.** Visitors paste a document (or load the
+  fictional sample contract) and ask questions or extract fields; answers cite
+  the exact passages.
+
+How it works: the browser posts to `/api/demo/chat`, which streams the answer
+back as newline-delimited JSON. Claude's citations feature supplies the sources,
+and server-side fallbacks retry automatically if a request is declined.
+
+Setup: put `ANTHROPIC_API_KEY` in `.env.local`. Without it the demos show a
+"not configured yet" message. Cost guards: a per-visitor limit
+(`DEMO_RATE_LIMIT_PER_10_MIN`, default 15), a site-wide daily cap
+(`DEMO_DAILY_LIMIT`, default 500), short answers (max 4,096 output tokens), and
+size limits on messages and documents. The limiter is in-memory, so on a
+multi-instance or serverless host, move it to a shared store such as Upstash Redis.
+
+To make another demo live, add a `live` block to it in `src/content/demos.ts`.
+
 ## Hero video
 
 The homepage hero plays a muted, looping background video of a team collaborating

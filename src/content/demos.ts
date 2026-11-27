@@ -9,8 +9,19 @@ export interface FAQ {
   answer: string;
 }
 
+/** A demo visitors can try for real (see components/demo/live-demo.tsx). */
+export interface LiveDemo {
+  mode: "knowledge" | "document";
+  heading: string;
+  intro: string;
+  suggestions: string[];
+  /** Document mode: a sample the visitor can load with one click. */
+  sampleDocument?: string;
+}
+
 export interface Demo {
   slug: string;
+  live?: LiveDemo;
   category: string;
   name: string;
   headline: string;
@@ -28,6 +39,38 @@ export interface Demo {
 export const demos: Demo[] = [
   {
     slug: "ai-document-assistant",
+    live: {
+      mode: "document",
+      heading: "Try it on a real document",
+      intro:
+        "Paste a contract, invoice, or form — or load our sample — then ask a question or ask for the key fields. Every answer cites the exact passage it came from.",
+      suggestions: [
+        "Extract the parties, dates, and fees",
+        "When can either side terminate?",
+        "What happens if a payment is late?",
+      ],
+      sampleDocument: `SERVICE AGREEMENT (SAMPLE — fictional)
+
+This Service Agreement is made on 3 March 2026 between Northwind Supply Co. ("Client") and Lumen Data Services Ltd. ("Provider").
+
+1. Services. Provider will build and maintain a document-processing pipeline for Client's accounts-payable team, as described in Schedule A.
+
+2. Term. The Agreement starts on 15 March 2026 and runs for 12 months. It renews automatically for further 12-month terms unless either party gives 60 days' written notice before the renewal date.
+
+3. Fees. Client will pay a fixed setup fee of $18,500, due on signature, and a monthly fee of $2,400, invoiced on the 1st of each month. Invoices are payable within 30 days. Late payments accrue interest at 1.5% per month.
+
+4. Service levels. Provider will keep the pipeline available 99.5% of each calendar month. If availability falls below that, Client receives a credit of 10% of that month's fee.
+
+5. Data. Client owns all documents and extracted data. Provider will delete Client data within 30 days of termination.
+
+6. Termination. Either party may terminate for material breach if the breach is not fixed within 20 days of written notice.
+
+7. Liability. Each party's total liability is capped at the fees paid in the 12 months before the claim.
+
+8. Governing law. This Agreement is governed by the laws of the State of Delaware.
+
+Signed: J. Ortiz, Client · M. Chen, Provider`,
+    },
     category: "AI & Automation",
     name: "AI Document Assistant",
     headline: "Turn contracts and invoices into structured, cited data.",
@@ -70,6 +113,17 @@ export const demos: Demo[] = [
   },
   {
     slug: "rag-knowledge-base",
+    live: {
+      mode: "knowledge",
+      heading: "Ask RightNow anything",
+      intro:
+        "This assistant answers only from our own site content — services, engagements, and how we work — and shows the sources behind each answer. It's the same pattern we build over your documents.",
+      suggestions: [
+        "What does an AI Opportunity Sprint include?",
+        "Can you build an AI agent for customer support?",
+        "How do you run a project from start to launch?",
+      ],
+    },
     category: "AI & Automation",
     name: "RAG Knowledge Base",
     headline: "Answers grounded in your documents — with citations.",
