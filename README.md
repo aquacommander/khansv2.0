@@ -129,10 +129,37 @@ Setup: put `ANTHROPIC_API_KEY` in `.env.local`. Without it the demos show a
 "not configured yet" message. Cost guards: a per-visitor limit
 (`DEMO_RATE_LIMIT_PER_10_MIN`, default 15), a site-wide daily cap
 (`DEMO_DAILY_LIMIT`, default 500), short answers (max 4,096 output tokens), and
-size limits on messages and documents. The limiter is in-memory, so on a
-multi-instance or serverless host, move it to a shared store such as Upstash Redis.
+size limits on messages and documents. The limits are shared across servers
+when Upstash Redis is configured (see [Deploying to Vercel](#deploying-to-vercel));
+without it they fall back to in-memory, per server instance.
 
 To make another demo live, add a `live` block to it in `src/content/demos.ts`.
+
+## Deploying to Vercel
+
+1. **Push to GitHub**, then in Vercel: *Add New → Project → Import* this repo.
+   Framework preset is detected as Next.js; keep the default build settings.
+2. **Environment variables** (Project → Settings → Environment Variables), for
+   Production and Preview:
+
+   | Variable | Needed for | Notes |
+   | --- | --- | --- |
+   | `ANTHROPIC_API_KEY` | Live AI demos | Server-only. Never `NEXT_PUBLIC_`. |
+   | `NEXT_PUBLIC_WEB3FORMS_KEY` (`_2`, `_3`) | `/start` lead delivery | Public by design. |
+   | `LEAD_INBOX`, `RESEND_API_KEY`, `LEAD_FROM` | Optional email backup | Resend needs a verified domain. |
+   | `NOTION_TOKEN`, `NOTION_DB_ID` | Optional Notion CRM | |
+   | `DEMO_RATE_LIMIT_PER_10_MIN`, `DEMO_DAILY_LIMIT` | Cost guards | Defaults 15 and 500. |
+   | `NEXT_PUBLIC_SITE_URL` | Metadata + sitemap | Your domain, once added. |
+
+   `NEXT_PUBLIC_*` values are baked in at build time, so **redeploy after changing them**.
+3. **Shared rate limits:** Project → Storage → *Upstash for Redis* (free tier) →
+   connect it to the project. It adds `KV_REST_API_URL`/`KV_REST_API_TOKEN`,
+   which the limiter picks up automatically. Redeploy afterwards.
+4. **Spend cap:** set a monthly limit at console.anthropic.com → Billing, as a
+   backstop for the demo limits.
+5. **Domain:** Project → Settings → Domains → add your domain, then set
+   `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` and redeploy (used for metadata
+   and the sitemap). Until then the site uses its `*.vercel.app` production URL.
 
 ## Hero video
 

@@ -24,7 +24,13 @@ export const site = {
     lat: 40.7128,
     lng: -74.006,
   },
-  url: "https://rightnow.example", // TODO(brand): production domain
+  // Production URL for metadata + sitemap. Set NEXT_PUBLIC_SITE_URL once you
+  // have a domain; on Vercel it otherwise uses the project's production URL.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://rightnow.example"), // TODO(brand): production domain
 } as const;
 
 /** Social profiles shown in the footer. Update the handles to the real ones. */

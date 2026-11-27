@@ -15,6 +15,8 @@ import { checkDemoLimit } from "@/lib/ai/rate-limit";
  */
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Long answers stream for a while; give the function room (Vercel caps by plan).
+export const maxDuration = 60;
 
 const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 12;
@@ -86,7 +88,7 @@ export async function POST(req: Request) {
   // x-forwarded-for is trustworthy only behind a proxy that sets it (Vercel,
   // Cloudflare, nginx). Exposed directly, clients can spoof it.
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
-  const limit = checkDemoLimit(ip);
+  const limit = await checkDemoLimit(ip);
   if (!limit.ok) return json(429, limit.reason, { "Retry-After": String(limit.retryAfterSec) });
 
   // Documents ride in the first user turn; later turns are plain text.
