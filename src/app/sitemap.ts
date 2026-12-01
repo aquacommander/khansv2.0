@@ -6,6 +6,7 @@ import { demos } from "@/content/demos";
 import { projects } from "@/content/work";
 import { industries } from "@/content/industries";
 import { companyPages } from "@/content/company";
+import { resources } from "@/content/resources";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
     url: `${base}${r}`,
-    lastModified: new Date("2026-07-16"),
+    lastModified: new Date("2026-12-01"),
   }));
 
   serviceCategories.forEach((c) => {
@@ -40,6 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   projects.forEach((p) => routes.push({ url: `${base}/work/${p.slug}` }));
   industries.forEach((i) => routes.push({ url: `${base}/industries/${i.slug}` }));
   companyPages.forEach((c) => routes.push({ url: `${base}/company/${c.slug}` }));
+  resources.forEach((r) =>
+    routes.push({ url: `${base}/resources/${r.slug}`, lastModified: new Date(r.date) }),
+  );
 
   return routes;
 }

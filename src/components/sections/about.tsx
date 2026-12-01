@@ -60,7 +60,7 @@ export function About() {
                 <div>
                   <span className="label-system mr-3" style={{ color: "var(--ink-muted)" }}>Led by</span>
                   <span className="font-semibold tracking-[-0.02em]">{site.founder}</span>
-                  <span className="label-system ml-3" style={{ color: "var(--accent)" }}>Founder &amp; CEO</span>
+                  <span className="label-system ml-3" style={{ color: "var(--accent)" }}>Founder &amp; Director</span>
                 </div>
               </div>
             </Reveal>

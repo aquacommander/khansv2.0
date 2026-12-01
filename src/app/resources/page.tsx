@@ -11,7 +11,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Field notes from the studio — articles, guides, and playbooks on building AI systems and software that ship.",
+    "Practical guides on Google Business Profile, reviews and reputation, B2B lead generation, and building software that ships.",
 };
 
 export default function ResourcesPage() {
@@ -22,15 +22,15 @@ export default function ResourcesPage() {
       <PageHeader
         eyebrow="Resources"
         index="Field notes"
-        titleLines={["How we think", "about building."]}
-        lead="Practical writing on shipping AI systems and software — the engineering practices, not the hype."
+        titleLines={["Practical guides,", "no hype."]}
+        lead="Plain-language writing on getting found on Google, protecting your reputation, finding the right leads, and building software that ships."
       />
 
       <div className="shell pb-24 md:pb-32">
         {/* Featured */}
         <Reveal>
           <Link
-            href="/resources"
+            href={`/resources/${feature.slug}`}
             className="group grid grid-cols-1 lg:grid-cols-2 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-4"
           >
             <div className="relative aspect-[16/10] lg:aspect-auto overflow-hidden">
@@ -55,7 +55,7 @@ export default function ResourcesPage() {
             const art = resourceArt[res.slug];
             return (
               <RevealItem key={res.slug} variant="blur">
-                <Link href="/resources" className="accent-bar card-lift group flex flex-col h-full bg-canvas border border-line rounded-2xl overflow-hidden transition-colors duration-500 hover:bg-surface" style={{ ["--bar" as string]: art.tone }}>
+                <Link href={`/resources/${res.slug}`} className="accent-bar card-lift group flex flex-col h-full bg-canvas border border-line rounded-2xl overflow-hidden transition-colors duration-500 hover:bg-surface" style={{ ["--bar" as string]: art.tone }}>
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <AbstractMedia {...art} seed={res.slug} alt={res.title} className="transition-transform duration-700 ease-editorial group-hover:scale-105" />
                   </div>

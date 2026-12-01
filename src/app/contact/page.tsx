@@ -32,8 +32,16 @@ export default function ContactPage() {
                   {site.email}
                 </a>
               </div>
+              {site.landline && (
+                <div>
+                  <div className="label-system mb-3">Office</div>
+                  <a href={`tel:${site.landline.replace(/[^+\d]/g, "")}`} className="text-lg font-medium link-underline">
+                    {site.landline}
+                  </a>
+                </div>
+              )}
               <div>
-                <div className="label-system mb-3">Phone</div>
+                <div className="label-system mb-3">{site.landline ? "Mobile" : "Phone"}</div>
                 <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="text-lg font-medium link-underline">
                   {site.phone}
                 </a>
@@ -90,7 +98,9 @@ export default function ContactPage() {
             <div className="col-span-12 lg:col-start-9 lg:col-span-4 mt-8 lg:mt-0 space-y-6">
               <div>
                 <div className="label-system mb-2">Based in</div>
-                <p className="body-large text-[1rem] text-ink">{site.location.city}</p>
+                <p className="body-large text-[1rem] text-ink">
+                  {site.location.city}, {site.location.region}
+                </p>
               </div>
               <div>
                 <div className="label-system mb-2">Time zone</div>
@@ -98,8 +108,18 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="label-system mb-2">Clients</div>
-                <p className="body-large text-[1rem] text-ink">{site.location.region}, working remotely</p>
+                <p className="body-large text-[1rem] text-ink">Worldwide, working remotely</p>
               </div>
+              {site.mapsUrl && (
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex label-system text-ink link-underline"
+                >
+                  Find us on Google Maps →
+                </a>
+              )}
             </div>
           </div>
         </div>

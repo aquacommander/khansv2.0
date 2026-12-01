@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { footerColumns, site, socials } from "@/content/site";
-import { Arrow } from "@/components/ui/primitives";
 import { Logo } from "@/components/ui/logo";
 import { LocationClock } from "./location-clock";
 
@@ -18,30 +17,23 @@ export function SiteFooter() {
               cloud solutions.
             </p>
 
-            <form
-              className="mt-10 flex items-center gap-3 border-b pb-3 max-w-md"
-              style={{ borderColor: "var(--inverse-line)" }}
-              action="/contact"
-            >
-              <input
-                type="email"
-                placeholder="Subscribe to Signal — email"
-                className="flex-1 bg-transparent outline-none text-inverse-text placeholder:text-[color:var(--inverse-muted)] text-sm"
-                aria-label="Email for newsletter"
-              />
-              <button type="submit" aria-label="Subscribe" className="text-inverse-text">
-                <Arrow />
-              </button>
-            </form>
 
             {/* Contact + profiles */}
             <div className="mt-10 flex flex-col gap-2 text-[0.95rem]">
               <a href={`mailto:${site.email}`} className="link-underline w-fit">
                 {site.email}
               </a>
+              {site.landline && (
+                <a href={`tel:${site.landline.replace(/[^+\d]/g, "")}`} className="link-underline w-fit">
+                  {site.landline} · Office
+                </a>
+              )}
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="link-underline w-fit">
                 {site.phone} · WhatsApp
               </a>
+              <span style={{ color: "var(--inverse-muted)" }}>
+                {site.location.city}, {site.location.region}
+              </span>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {socials.map((s) => (
@@ -84,7 +76,7 @@ export function SiteFooter() {
           style={{ borderColor: "var(--inverse-line)", color: "var(--inverse-muted)" }}
         >
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>© 2026 {site.legalName}</span>
+            <span>© {new Date().getFullYear()} {site.legalName}</span>
             <Link href="/privacy" className="link-underline">
               Privacy
             </Link>
@@ -94,14 +86,6 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <LocationClock />
-            <span className="flex items-center gap-2">
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ background: "var(--status)" }}
-                aria-hidden
-              />
-              All systems operational
-            </span>
           </div>
         </div>
       </div>

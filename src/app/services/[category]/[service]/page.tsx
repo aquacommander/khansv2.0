@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getService, serviceCategories } from "@/content/services";
+import { getDivision, getService, serviceCategories } from "@/content/services";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProjectCTA } from "@/components/sections/project-cta";
 import { Arrow, ButtonLink } from "@/components/ui/primitives";
@@ -35,6 +35,7 @@ export default async function ServicePage({
   if (!found) notFound();
   const { category, service } = found;
   const related = category!.services.filter((s) => s.slug !== service.slug);
+  const division = getDivision(category!.division);
 
   return (
     <>
@@ -57,17 +58,9 @@ export default async function ServicePage({
               <div className="border-t border-line pt-10">
                 <h2 className="heading-sub mb-6">How we approach it</h2>
                 <div className="space-y-5 body-large text-[1.05rem]">
-                  <p>
-                    Every {service.title.toLowerCase()} engagement runs through the
-                    RightNow BuildLoop — discovery, mapping, and design before a
-                    line of production code, then incremental delivery with weekly
-                    demonstrations.
-                  </p>
-                  <p>
-                    We scope tightly, measure what we ship, and hand over
-                    documentation and runbooks so your team owns the result. No
-                    black boxes, no surprise reveals.
-                  </p>
+                  {division.approach.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
                 </div>
                 <div className="mt-10">
                   <ButtonLink href="/start" variant="solid">

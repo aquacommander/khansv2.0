@@ -1,6 +1,6 @@
 export interface Solution {
   slug: string;
-  type: "Sprint" | "Starter" | "Assessment";
+  type: "Sprint" | "Starter" | "Assessment" | "Monthly";
   duration: string;
   title: string;
   outcome: string;
@@ -11,6 +11,76 @@ export interface Solution {
 }
 
 export const solutions: Solution[] = [
+  // ── Reputation & Growth ────────────────────────────────────────────────
+  {
+    slug: "google-business-profile-starter",
+    type: "Starter",
+    duration: "1–2 weeks",
+    title: "Google Business Profile Starter",
+    outcome: "A verified, complete profile that shows up when local customers search.",
+    description:
+      "We create or claim your Google Business Profile, guide you through Google's verification, and set it up properly — categories, services, hours, photos, and a description written for the searches your customers actually make.",
+    deliverables: [
+      "Profile created or claimed",
+      "Verification support until approved",
+      "Categories, services, and hours set correctly",
+      "Keyword-aware description and first photo set",
+    ],
+    idealFor: ["New businesses", "Unverified or suspended profiles", "Businesses opening a new location"],
+    priceLabel: "Fixed fee",
+  },
+  {
+    slug: "reputation-audit",
+    type: "Assessment",
+    duration: "3–5 days",
+    title: "Reputation Audit",
+    outcome: "A clear picture of how customers see you online, and what to fix first.",
+    description:
+      "We review your Google profile, reviews, and wider online presence. You get a plain-language report showing what helps you, what hurts you, which reviews may break platform policy, and a prioritised action plan.",
+    deliverables: [
+      "Profile and listing health check",
+      "Review analysis: ratings, themes, and response gaps",
+      "Reviews that may break platform policy, flagged",
+      "Prioritised 30-day action plan",
+    ],
+    idealFor: ["Businesses losing customers to bad reviews", "Agencies onboarding a client", "Owners about to invest in marketing"],
+    priceLabel: "Fixed fee",
+  },
+  {
+    slug: "review-management-monthly",
+    type: "Monthly",
+    duration: "Ongoing",
+    title: "Review Management",
+    outcome: "Every review answered, steady new reviews, and problems handled the right way.",
+    description:
+      "We monitor your reviews, write professional responses, help you ask happy customers for reviews in a way Google allows, and report reviews that break policy through official channels. You get a short report every month.",
+    deliverables: [
+      "Review monitoring and responses",
+      "Policy-compliant review requests",
+      "Policy-based reporting of violating reviews",
+      "Monthly profile updates and report",
+    ],
+    idealFor: ["Local businesses", "Clinics and professional services", "Agencies (white-label available)"],
+    priceLabel: "Monthly",
+  },
+  {
+    slug: "b2b-lead-list-sprint",
+    type: "Sprint",
+    duration: "1 week",
+    title: "B2B Lead List Sprint",
+    outcome: "A researched list of decision-makers that matches your ideal customer.",
+    description:
+      "Tell us who you sell to. We research the companies, find the right decision-makers, check their contact details, and deliver a clean, ready-to-use list for your outreach.",
+    deliverables: [
+      "Ideal customer profile agreed up front",
+      "Researched company and contact list",
+      "Checked emails and LinkedIn profiles",
+      "Spreadsheet ready for your CRM",
+    ],
+    idealFor: ["Sales teams", "Agencies", "Founders starting outbound"],
+    priceLabel: "Per list",
+  },
+  // ── Technology ─────────────────────────────────────────────────────────
   {
     slug: "ai-opportunity-sprint",
     type: "Sprint",

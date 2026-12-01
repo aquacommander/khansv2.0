@@ -1,3 +1,4 @@
+import { resources } from "./resources";
 import { site } from "./site";
 import { industries } from "./industries";
 import { demos } from "./demos";
@@ -22,14 +23,14 @@ export interface NavMenu {
 }
 
 export const navMenus: NavMenu[] = [
-  { key: "services", label: "What We Build", href: "/services", type: "services" },
+  { key: "services", label: "Services", href: "/services", type: "services" },
   { key: "solutions", label: "Solutions", href: "/solutions", type: "solutions" },
   {
     key: "industries",
     label: "Industries",
     href: "/industries",
     type: "columns",
-    intro: { eyebrow: "Industries", title: "Software for how you actually work.", viewAll: { label: "All industries", href: "/industries" } },
+    intro: { eyebrow: "Industries", title: "Built for how you actually work.", viewAll: { label: "All industries", href: "/industries" } },
     links: industries.map((i) => ({ label: i.title, href: `/industries/${i.slug}`, blurb: i.blurb })),
   },
   {
@@ -57,13 +58,8 @@ export const navMenus: NavMenu[] = [
     label: "Resources",
     href: "/resources",
     type: "columns",
-    intro: { eyebrow: "Resources", title: "Field notes from the studio.", viewAll: { label: "All resources", href: "/resources" } },
-    links: [
-      { label: "Articles", href: "/resources", blurb: "Notes on building" },
-      { label: "Guides", href: "/resources", blurb: "How-to, in depth" },
-      { label: "Playbooks", href: "/resources", blurb: "Repeatable approaches" },
-      { label: "Signal", href: "/contact", blurb: "Our newsletter" },
-    ],
+    intro: { eyebrow: "Resources", title: "Practical guides, no hype.", viewAll: { label: "All resources", href: "/resources" } },
+    links: resources.map((r) => ({ label: r.title, href: `/resources/${r.slug}`, blurb: r.category })),
   },
   {
     key: "company",

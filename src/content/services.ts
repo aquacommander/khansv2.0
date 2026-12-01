@@ -4,7 +4,50 @@ export interface Service {
   description: string;
 }
 
+export type DivisionKey = "reputation" | "technology";
+
+export interface Division {
+  key: DivisionKey;
+  title: string;
+  positioning: string;
+  description: string;
+  /** How work in this division runs — shown on every service page. */
+  approach: string[];
+}
+
+/**
+ * The site runs two separate divisions. Reputation work (Google Business
+ * Profile, reviews, lead generation) is a different kind of service from
+ * software engineering, so each has its own pages, copy, and process.
+ */
+export const divisions: Division[] = [
+  {
+    key: "reputation",
+    title: "Reputation & Growth",
+    positioning: "Be found. Be trusted. Win the customer.",
+    description:
+      "Google Business Profile, review and reputation management, and B2B lead generation — done with policy-based, ethical methods focused on long-term results.",
+    approach: [
+      "We start with an audit of where you stand today — your profile, your reviews, and how you appear in search — and agree clear goals before any work begins.",
+      "Everything we do follows Google's and each platform's policies. We report content only where it breaks those rules, and we never use fake reviews or shortcuts that put your business at risk.",
+      "You get regular progress reports, so you can see exactly what was done and what changed.",
+    ],
+  },
+  {
+    key: "technology",
+    title: "Technology",
+    positioning: "Software that holds up in production.",
+    description:
+      "AI, web and mobile, cloud, data, and security engineering — scoped tightly, delivered in weekly increments, and handed over with documentation your team can own.",
+    approach: [
+      "Every engagement runs through the RightNow BuildLoop — discovery, mapping, and design before a line of production code, then incremental delivery with weekly demonstrations.",
+      "We scope tightly, measure what we ship, and hand over documentation and runbooks so your team owns the result. No black boxes, no surprise reveals.",
+    ],
+  },
+];
+
 export interface ServiceCategory {
+  division: DivisionKey;
   slug: string;
   index: string;
   title: string;
@@ -15,23 +58,54 @@ export interface ServiceCategory {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    slug: "reputation-and-growth",
+    division: "reputation",
+    slug: "google-business-profile",
     index: "01",
-    title: "Reputation & Lead Generation",
-    positioning: "Grow, protect, and succeed online.",
+    title: "Google Business Profile",
+    positioning: "Show up when local customers search.",
     description:
-      "Policy-based, ethical work that improves how customers find and judge your business online — an optimized Google Business Profile, a well-managed review presence, and verified B2B leads your sales team can use.",
+      "A complete, verified, and optimized Google Business Profile, so your business appears on Google Search and Maps with the right categories, details, and photos.",
     services: [
-      { slug: "google-business-profile", title: "Google Business Profile", description: "Setup, verification, optimization, profile updates, and category optimization for stronger local visibility." },
-      { slug: "google-review-management", title: "Google Review Management", description: "Review monitoring and analysis, professional responses, and policy-based reporting of reviews that break platform rules." },
+      { slug: "gbp-setup-and-verification", title: "Setup & Verification", description: "Create or claim your profile and take it through Google's verification process." },
+      { slug: "gbp-optimization", title: "Profile Optimization", description: "Categories, services, descriptions, photos, and attributes set up to match what customers search for." },
+      { slug: "gbp-profile-updates", title: "Profile Updates & Management", description: "Ongoing updates — hours, posts, offers, and Q&A — so your profile stays accurate and active." },
+      { slug: "local-visibility", title: "Local Visibility Improvement", description: "Improve how often and how high you appear in local search and on Google Maps." },
+    ],
+  },
+  {
+    division: "reputation",
+    slug: "reputation-and-growth",
+    index: "02",
+    title: "Reviews & Reputation",
+    positioning: "Build trust. Protect your name.",
+    description:
+      "Monitoring, professional responses, and policy-based reporting that keep your reviews and online reputation in good shape across the major platforms.",
+    services: [
+      { slug: "google-review-management", title: "Google Review Management", description: "Review monitoring and analysis, with professional responses that show customers you listen." },
+      { slug: "policy-based-review-reporting", title: "Policy-Based Review Reporting", description: "We identify reviews and content that break platform policies and report them through the official channels." },
       { slug: "online-reputation-management", title: "Online Reputation Management", description: "Build trust and improve your brand's reputation and presence across the major platforms." },
-      { slug: "b2b-lead-generation", title: "B2B Lead Generation", description: "Targeted prospect research, verified contact details, and email and LinkedIn research — delivered as clean, ready-to-use lists." },
       { slug: "white-label-agency-support", title: "White-Label Agency Support", description: "A reliable delivery partner for agencies and businesses worldwide, working under your brand." },
     ],
   },
   {
+    division: "reputation",
+    slug: "b2b-lead-generation",
+    index: "03",
+    title: "B2B Lead Generation",
+    positioning: "Reach the right decision makers.",
+    description:
+      "Researched, verified B2B leads delivered as clean, ready-to-use lists, so your sales team spends its time selling instead of searching.",
+    services: [
+      { slug: "prospect-research", title: "Targeted Prospect Research", description: "Companies and decision makers that match your ideal customer profile." },
+      { slug: "verified-contacts", title: "Verified Leads & Contact Details", description: "Contact details checked for accuracy before they reach you." },
+      { slug: "email-and-linkedin-research", title: "Email & LinkedIn Research", description: "Business emails and LinkedIn profiles for the people you want to reach." },
+      { slug: "ready-to-use-lists", title: "Clean, Ready-to-Use Lists", description: "Deduplicated, formatted lists you can import straight into your CRM or outreach tool." },
+    ],
+  },
+  {
+    division: "technology",
     slug: "ai-and-automation",
-    index: "02",
+    index: "01",
     title: "AI & Automation",
     positioning: "Production AI systems, not experiments.",
     description:
@@ -49,8 +123,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "saas-and-product",
-    index: "03",
+    index: "02",
     title: "SaaS & Product Development",
     positioning: "From first commit to paying customers.",
     description:
@@ -66,8 +141,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "web-and-mobile",
-    index: "04",
+    index: "03",
     title: "Web & Mobile Applications",
     positioning: "Interfaces engineered like products.",
     description:
@@ -82,8 +158,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "business-systems",
-    index: "05",
+    index: "04",
     title: "Business Systems & Portals",
     positioning: "The systems that run the business.",
     description:
@@ -98,8 +175,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "api-and-integration",
-    index: "06",
+    index: "05",
     title: "API & System Integration",
     positioning: "Making your systems talk.",
     description:
@@ -114,8 +192,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "data-and-reporting",
-    index: "07",
+    index: "06",
     title: "Data Engineering & Reporting",
     positioning: "Decisions grounded in trustworthy data.",
     description:
@@ -130,8 +209,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "cloud-and-devops",
-    index: "08",
+    index: "07",
     title: "Cloud, DevOps & Infrastructure",
     positioning: "Infrastructure that stays boring.",
     description:
@@ -146,8 +226,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "security-engineering",
-    index: "09",
+    index: "08",
     title: "Security Engineering",
     positioning: "Security as an engineering discipline.",
     description:
@@ -161,8 +242,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "design",
-    index: "10",
+    index: "09",
     title: "UI/UX & Product Design",
     positioning: "Design that engineers can build.",
     description:
@@ -176,8 +258,9 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    division: "technology",
     slug: "maintenance-and-growth",
-    index: "11",
+    index: "10",
     title: "Maintenance & Growth",
     positioning: "Software is never finished.",
     description:
@@ -205,4 +288,12 @@ export function getService(categorySlug: string, serviceSlug: string) {
   const category = getCategory(categorySlug);
   const service = category?.services.find((s) => s.slug === serviceSlug);
   return service ? { category, service } : null;
+}
+
+export function categoriesIn(division: DivisionKey) {
+  return serviceCategories.filter((c) => c.division === division);
+}
+
+export function getDivision(key: DivisionKey) {
+  return divisions.find((d) => d.key === key)!;
 }

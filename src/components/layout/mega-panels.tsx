@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { NavMenu } from "@/content/nav";
-import { serviceCategories, totalServiceCount } from "@/content/services";
+import { categoriesIn, divisions, totalServiceCount } from "@/content/services";
 import { solutions } from "@/content/solutions";
 import { categoryArt } from "@/content/media";
 import { AbstractMedia } from "@/components/ui/abstract-media";
@@ -50,41 +50,50 @@ export function MegaServices({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div>
       <MenuHead
-        eyebrow={`Our expertise · ${totalServiceCount} services`}
-        title="Eleven disciplines,"
+        eyebrow={`Our services · ${totalServiceCount} services`}
+        title="Two divisions,"
         accent="one team."
         viewAll={{ label: "View all services", href: "/services" }}
         onNavigate={onNavigate}
       />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {serviceCategories.map((cat) => {
-          const art = categoryArt[cat.slug];
-          return (
-            <Link
-              key={cat.slug}
-              href={`/services/${cat.slug}`}
-              onClick={onNavigate}
-              className="group flex flex-col rounded-xl border border-line overflow-hidden bg-canvas transition-colors duration-300 hover:bg-surface"
-            >
-              <div className="relative h-[76px] overflow-hidden">
-                <AbstractMedia {...art} seed={cat.slug} alt={cat.title} className="transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute top-2 left-2 label-system text-[0.55rem] rounded-full bg-black/45 px-2 py-0.5" style={{ color: "rgba(243,242,238,0.92)" }}>
-                  {cat.services.length} services
-                </span>
-              </div>
-              <div className="p-3 flex flex-col flex-1">
-                <div className="font-semibold text-[0.85rem] leading-tight tracking-[-0.02em] mb-2">
-                  {cat.title}
-                </div>
-                <span className="mt-auto inline-flex items-center gap-1.5 label-system text-[0.58rem] text-ink-muted group-hover:text-ink transition-colors">
-                  Learn more
-                  <Arrow className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </div>
-            </Link>
-          );
-        })}
+      <div className="flex flex-col gap-5">
+        {divisions.map((div, d) => (
+          <div key={div.key}>
+            <div className="label-system mb-2.5 text-[0.62rem]" style={{ color: d === 0 ? "var(--accent)" : "var(--accent-2)" }}>
+              {div.title}
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {categoriesIn(div.key).map((cat) => {
+                const art = categoryArt[cat.slug];
+                return (
+                  <Link
+                    key={cat.slug}
+                    href={`/services/${cat.slug}`}
+                    onClick={onNavigate}
+                    className="group flex flex-col rounded-xl border border-line overflow-hidden bg-canvas transition-colors duration-300 hover:bg-surface"
+                  >
+                    <div className="relative h-[76px] overflow-hidden">
+                      <AbstractMedia {...art} seed={cat.slug} alt={cat.title} className="transition-transform duration-500 group-hover:scale-105" />
+                      <span className="absolute top-2 left-2 label-system text-[0.55rem] rounded-full bg-black/45 px-2 py-0.5" style={{ color: "rgba(243,242,238,0.92)" }}>
+                        {cat.services.length} services
+                      </span>
+                    </div>
+                    <div className="p-3 flex flex-col flex-1">
+                      <div className="font-semibold text-[0.85rem] leading-tight tracking-[-0.02em] mb-2">
+                        {cat.title}
+                      </div>
+                      <span className="mt-auto inline-flex items-center gap-1.5 label-system text-[0.58rem] text-ink-muted group-hover:text-ink transition-colors">
+                        Learn more
+                        <Arrow className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Custom solution bar */}
@@ -113,8 +122,8 @@ export function MegaSolutions({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div>
       <MenuHead
-        eyebrow="Solutions · Sprints & Starters"
-        title="Time-boxed engagements,"
+        eyebrow="Solutions · Packages & Sprints"
+        title="Fixed-scope packages,"
         accent="clear outcomes."
         viewAll={{ label: "View all", href: "/solutions" }}
         onNavigate={onNavigate}

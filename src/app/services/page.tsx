@@ -1,31 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { serviceCategories, totalServiceCount } from "@/content/services";
+import { categoriesIn, divisions, totalServiceCount } from "@/content/services";
 import { categoryArt } from "@/content/media";
 import { AbstractMedia } from "@/components/ui/abstract-media";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProjectCTA } from "@/components/sections/project-cta";
 import { Arrow } from "@/components/ui/primitives";
 import { Reveal } from "@/components/motion/reveal";
+import { Eyebrow } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
-  title: "What We Build",
+  title: "Services",
   description:
-    "RightNow Tech works across eleven disciplines — reputation and lead generation, AI, product, data, cloud, and more — all to a single production standard.",
+    "Two divisions: Reputation & Growth (Google Business Profile, reviews, B2B lead generation) and Technology (AI, web, cloud, data, and security).",
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="What we build"
+        eyebrow="Services"
         index={`${totalServiceCount} services`}
-        titleLines={["Eleven disciplines.", "One standard."]}
-        lead="A complete engineering studio. Pick the capability you need, or bring us the problem and we'll tell you which ones it touches."
+        titleLines={["Two divisions.", "One standard."]}
+        lead="Reputation & Growth helps customers find and trust your business. Technology builds the software behind it. Pick what you need, or tell us the problem and we'll point you to the right team."
       />
 
       <div className="shell pb-24 md:pb-32">
-        {serviceCategories.map((cat) => (
+        {divisions.map((div, d) => (
+          <section key={div.key} id={div.key} className={d > 0 ? "mt-20 md:mt-28" : undefined}>
+            <Reveal>
+              <div className="page-grid items-end gap-y-6 pb-10">
+                <div className="col-span-12 lg:col-span-7">
+                  <Eyebrow label={div.positioning} index={`Division ${String(d + 1).padStart(2, "0")}`} tone={d === 0 ? "var(--accent)" : "var(--accent-2)"} />
+                  <h2 className="heading-section mt-6">{div.title}</h2>
+                </div>
+                <p className="col-span-12 lg:col-start-9 lg:col-span-4 body-large">{div.description}</p>
+              </div>
+            </Reveal>
+        {categoriesIn(div.key).map((cat) => (
           <Reveal key={cat.slug}>
             <div className="border-t border-line py-14 md:py-16 page-grid gap-y-8">
               <div className="col-span-12 md:col-span-4">
@@ -65,6 +77,8 @@ export default function ServicesPage() {
               </div>
             </div>
           </Reveal>
+        ))}
+          </section>
         ))}
       </div>
 

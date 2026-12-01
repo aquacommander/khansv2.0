@@ -102,8 +102,8 @@ export function Hero() {
               <ButtonLink href="/start" variant="accent">
                 Start a project
               </ButtonLink>
-              <ButtonLink href="/demo-lab" variant="inverse">
-                Explore the Demo Lab
+              <ButtonLink href="/services" variant="inverse">
+                Explore our services
               </ButtonLink>
             </div>
           </motion.div>

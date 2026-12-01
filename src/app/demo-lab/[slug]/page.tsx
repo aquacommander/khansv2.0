@@ -32,6 +32,9 @@ export async function generateMetadata({
 export default async function DemoPage({ params }: { params: Promise<{ slug: string }> }) {
   const demo = getDemo((await params).slug);
   if (!demo) notFound();
+  // The live widget needs an API key on the server; without one, fall back
+  // to "Request a walkthrough" instead of showing a chat that can't answer.
+  const live = process.env.ANTHROPIC_API_KEY ? demo.live : undefined;
 
   return (
     <>
@@ -53,7 +56,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
             <Reveal>
               <p className="body-large">{demo.intro}</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                {demo.live ? (
+                {live ? (
                   <ButtonLink href="#try-it" variant="accent">
                     Try it live
                   </ButtonLink>
@@ -91,20 +94,20 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
       </div>
 
       {/* Live demo */}
-      {demo.live && (
+      {live && (
         <section id="try-it" className="shell pb-24 md:pb-32 scroll-mt-[calc(var(--header-h)+2rem)]">
           <Reveal>
             <Eyebrow label="Try it live" index="Live" tone="var(--accent-3)" />
           </Reveal>
           <div className="page-grid mt-8 mb-10">
             <div className="col-span-12 lg:col-span-5">
-              <h2 className="heading-sub">{demo.live.heading}</h2>
+              <h2 className="heading-sub">{live.heading}</h2>
             </div>
             <div className="col-span-12 lg:col-start-7 lg:col-span-6 mt-4 lg:mt-0">
-              <p className="body-large">{demo.live.intro}</p>
+              <p className="body-large">{live.intro}</p>
             </div>
           </div>
-          <LiveDemo config={demo.live} />
+          <LiveDemo config={live} />
         </section>
       )}
 

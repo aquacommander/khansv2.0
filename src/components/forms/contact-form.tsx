@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Arrow } from "@/components/ui/primitives";
+import { sendLeadViaWeb3Forms } from "@/lib/web3forms";
 
 const PROJECT_TYPES = [
   "Google Business Profile",
@@ -53,13 +54,32 @@ export function ContactForm() {
     if (Object.keys(found).length) return;
 
     setStatus("submitting");
+    const v = (k: string) => String(data.get(k) ?? "").trim();
+    const name = `${v("firstName")} ${v("lastName")}`;
     try {
-      const res = await fetch("/api/contact", {
+      // Deliver by email from the browser (same Web3Forms path as /start).
+      const sent = await sendLeadViaWeb3Forms({
+        subject: `New enquiry: ${v("projectType")} — ${name}`,
+        name,
+        replyTo: v("email"),
+        message: [
+          `Name: ${name}`,
+          `Email: ${v("email")}`,
+          `Company: ${v("company") || "—"}`,
+          `Project type: ${v("projectType")}`,
+          "",
+          v("message"),
+        ].join("\n"),
+      });
+      if (!sent.ok) throw new Error(sent.errors[0] || "Could not send");
+
+      // Server-side record for the logs; never blocks the visitor.
+      void fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(data.entries())),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      }).catch(() => {});
+
       setStatus("success");
       form.reset();
     } catch {

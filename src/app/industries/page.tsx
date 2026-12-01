@@ -20,8 +20,8 @@ export default function IndustriesPage() {
       <PageHeader
         eyebrow="Industries"
         index={`${industries.length} sectors`}
-        titleLines={["Software for how", "you actually work."]}
-        lead="We adapt the same production standard to the realities of your sector — the workflows, constraints, and language your team already lives in."
+        titleLines={["Built for how", "you actually work."]}
+        lead="From getting found on Google to the software behind the scenes, we adapt our work to your sector — the customers, workflows, and language your team already lives in."
       />
 
       <div className="shell pb-24 md:pb-32">

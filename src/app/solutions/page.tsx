@@ -7,12 +7,18 @@ import { Arrow } from "@/components/ui/primitives";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
-  title: "Solutions — Sprints & Starters",
+  title: "Solutions — Packages & Sprints",
   description:
-    "Fixed-scope engagements: sprints, starters, and assessments. Know the duration, the deliverables, and the outcome before you begin.",
+    "Fixed-scope engagements: starters, assessments, monthly services, and sprints. Know the duration, the deliverables, and the outcome before you begin.",
 };
 
-const types = ["Sprint", "Starter", "Assessment"] as const;
+const types = ["Starter", "Assessment", "Monthly", "Sprint"] as const;
+const typeHeading: Record<(typeof types)[number], string> = {
+  Starter: "Starters",
+  Assessment: "Assessments",
+  Monthly: "Monthly services",
+  Sprint: "Sprints",
+};
 
 export default function SolutionsPage() {
   return (
@@ -30,7 +36,7 @@ export default function SolutionsPage() {
           return (
             <div key={type} className="border-t border-line py-14">
               <div className="label-system mb-10">
-                {type}s — {items.length}
+                {typeHeading[type]} — {items.length}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
                 {items.map((s) => (

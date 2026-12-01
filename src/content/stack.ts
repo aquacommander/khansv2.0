@@ -33,7 +33,7 @@ export const techStack: StackGroup[] = [
 export const heroMetrics = [
   // Commitments, not track record. Once you have real results, you can swap
   // these for measured numbers (e.g. "12 agents in production").
-  { value: "2 wks", label: "To a working proof-of-concept" },
-  { value: "Weekly", label: "Working software demos" },
+  { value: "100%", label: "Policy-based — never fake reviews" },
+  { value: "Weekly", label: "Progress reports and demos" },
   { value: "1 day", label: "Reply to every enquiry" },
 ];

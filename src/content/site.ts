@@ -11,12 +11,16 @@ export const site = {
   founder: "Adam Zeeshan",
   version: "v1.0",
   availability: "Taking new clients", // TODO(brand): confirm availability line
-  email: "therightnowtech@gmail.com",
-  phone: "+92 336 5690000",
+  // The info@ mailbox lives on Hostinger email (same domain).
+  email: "info@therightnowtech.com",
+  phone: "+92 336 5690000", // mobile / WhatsApp
+  landline: "" as string, // TODO(brand): office landline, e.g. "+92 51 123 4567" — shown once set
   whatsapp: "https://wa.me/923365690000",
+  // TODO(brand): paste the Google Maps link of the business profile once it's verified
+  mapsUrl: "" as string,
   location: {
-    city: "Pakistan",
-    region: "Serving clients worldwide",
+    city: "Islamabad",
+    region: "Pakistan",
     timezone: "Asia/Karachi",
   },
   // Production URL for metadata + sitemap. Set NEXT_PUBLIC_SITE_URL once you
@@ -38,7 +42,7 @@ export const socials = [
 export type SocialKey = (typeof socials)[number]["key"];
 
 export const primaryNav = [
-  { label: "What We Build", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Demo Lab", href: "/demo-lab" },
@@ -51,7 +55,7 @@ export const footerColumns = [
   {
     title: "Studio",
     links: [
-      { label: "What We Build", href: "/services" },
+      { label: "Services", href: "/services" },
       { label: "Solutions", href: "/solutions" },
       { label: "Demo Lab", href: "/demo-lab" },
       { label: "Work", href: "/work" },
@@ -59,13 +63,13 @@ export const footerColumns = [
     ],
   },
   {
-    title: "Disciplines",
+    title: "Services",
     links: [
-      { label: "Reputation & Leads", href: "/services/reputation-and-growth" },
+      { label: "Google Business Profile", href: "/services/google-business-profile" },
+      { label: "Reviews & Reputation", href: "/services/reputation-and-growth" },
+      { label: "B2B Lead Generation", href: "/services/b2b-lead-generation" },
       { label: "AI & Automation", href: "/services/ai-and-automation" },
-      { label: "SaaS & Product", href: "/services/saas-and-product" },
       { label: "Web & Mobile", href: "/services/web-and-mobile" },
-      { label: "Cloud & DevOps", href: "/services/cloud-and-devops" },
     ],
   },
   {

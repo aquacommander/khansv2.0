@@ -31,7 +31,7 @@ export default async function CategoryPage({
   const cat = getCategory((await params).category);
   if (!cat) notFound();
 
-  const others = serviceCategories.filter((c) => c.slug !== cat.slug);
+  const others = serviceCategories.filter((c) => c.slug !== cat.slug && c.division === cat.division);
 
   return (
     <>

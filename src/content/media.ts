@@ -10,7 +10,9 @@ export interface Art {
 
 // Discipline (service category) visuals
 export const categoryArt: Record<string, Art> = {
+  "google-business-profile": { variant: "topo", tone: "#0a52e8" },
   "reputation-and-growth": { variant: "bars", tone: "#f26a1b" },
+  "b2b-lead-generation": { variant: "orbit", tone: "#4f7d59" },
   "ai-and-automation": { variant: "circuit", tone: "#5f8a70", src: "/media/services/ai-and-automation.jpg" },
   "saas-and-product": { variant: "grid", tone: "#6b7280", src: "/media/services/saas-and-product.jpg" },
   "web-and-mobile": { variant: "device", tone: "#8a6f6f", src: "/media/services/web-and-mobile.jpg" },
@@ -63,12 +65,11 @@ export const companyArt: Record<string, Art> = {
 
 // Resource visuals
 export const resourceArt: Record<string, Art> = {
+  "google-business-profile-checklist": { variant: "topo", tone: "#0a52e8" },
+  "responding-to-negative-reviews": { variant: "bars", tone: "#f26a1b" },
+  "what-reviews-can-be-removed": { variant: "strata", tone: "#8a6f83" },
+  "b2b-lead-lists-that-convert": { variant: "orbit", tone: "#4f7d59" },
   "ai-that-ships": { variant: "circuit", tone: "#5f8a70", src: "/media/resources/ai-that-ships.jpg" },
-  "rag-done-right": { variant: "mesh", tone: "#5f6f8a", src: "/media/resources/rag-done-right.jpg" },
-  "buildloop-explained": { variant: "orbit", tone: "#8a7d5f", src: "/media/resources/buildloop-explained.jpg" },
-  "measuring-ai": { variant: "bars", tone: "#5f758a", src: "/media/resources/measuring-ai.jpg" },
-  "secure-portals": { variant: "matrix", tone: "#4f7d59", src: "/media/resources/secure-portals.jpg" },
-  "automation-reliability": { variant: "topo", tone: "#6f8a5f", src: "/media/resources/automation-reliability.jpg" },
 };
 
 const VARIANTS: ArtVariant[] = [
