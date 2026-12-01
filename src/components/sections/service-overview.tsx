@@ -15,13 +15,13 @@ export function ServiceOverview() {
             <Eyebrow label={`What we build · ${totalServiceCount} services`} index="Services / 02" tone="var(--accent-2)" />
           </Reveal>
           <div className="mt-8">
-            <SplitHeading as="h2" className="heading-section" lines={["Ten disciplines,", "one team."]} />
+            <SplitHeading as="h2" className="heading-section" lines={["Eleven disciplines,", "one team."]} />
           </div>
         </div>
         <div className="col-span-12 lg:col-span-4 mt-8 lg:mt-0">
           <Reveal variant="right">
             <p className="body-large">
-              {totalServiceCount} services across ten technical disciplines —
+              {totalServiceCount} services across eleven disciplines —
               engineered to the same production standard.
             </p>
             <Link href="/services" className="mt-6 inline-flex items-center gap-2 label-system text-accent hover-accent link-underline">
@@ -31,7 +31,7 @@ export function ServiceOverview() {
         </div>
       </div>
 
-      <RevealGroup className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+      <RevealGroup className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
         {serviceCategories.map((cat) => {
           const art = categoryArt[cat.slug];
           return (

@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "What We Build",
   description:
-    "RightNow builds across ten technical disciplines — AI, product, data, cloud, and more — all to a single production standard.",
+    "RightNow Tech works across eleven disciplines — reputation and lead generation, AI, product, data, cloud, and more — all to a single production standard.",
 };
 
 export default function ServicesPage() {
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="What we build"
         index={`${totalServiceCount} services`}
-        titleLines={["Ten disciplines.", "One standard."]}
+        titleLines={["Eleven disciplines.", "One standard."]}
         lead="A complete engineering studio. Pick the capability you need, or bring us the problem and we'll tell you which ones it touches."
       />
 

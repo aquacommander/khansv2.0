@@ -51,13 +51,13 @@ export function MegaServices({ onNavigate }: { onNavigate: () => void }) {
     <div>
       <MenuHead
         eyebrow={`Our expertise · ${totalServiceCount} services`}
-        title="Ten disciplines,"
+        title="Eleven disciplines,"
         accent="one team."
         viewAll={{ label: "View all services", href: "/services" }}
         onNavigate={onNavigate}
       />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {serviceCategories.map((cat) => {
           const art = categoryArt[cat.slug];
           return (

@@ -46,7 +46,7 @@ export const foundingProgram = {
   spots: 5,
   heading: ["Be one of our", "founding clients."],
   intro:
-    "RightNow is a new agency, so we won't show you borrowed logos or made-up numbers. Instead, we're taking on a small number of founding clients and earning our case studies with you — openly.",
+    "RightNow Tech is a new agency, so we won't show you borrowed logos or made-up numbers. Instead, we're taking on a small number of founding clients and earning our case studies with you — openly.",
   perks: [
     {
       title: "Founder-led delivery",

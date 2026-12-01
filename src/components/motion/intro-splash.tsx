@@ -67,7 +67,7 @@ export function IntroSplash() {
 
           {/* Brand tag */}
           <div className="absolute bottom-8 left-8 flex items-center gap-3">
-            <Logo onDark className="h-5" />
+            <Logo onDark className="h-10" />
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/50">Studio</span>
           </div>
         </motion.div>

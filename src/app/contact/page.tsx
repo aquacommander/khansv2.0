@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { site, socials } from "@/content/site";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -39,8 +39,22 @@ export default function ContactPage() {
                 </a>
               </div>
               <div>
-                <div className="label-system mb-3">Studio</div>
-                <p className="text-lg font-medium leading-snug">{site.location.address}</p>
+                <div className="label-system mb-3">WhatsApp</div>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lg font-medium link-underline">
+                  Message us on WhatsApp
+                </a>
+              </div>
+              <div>
+                <div className="label-system mb-3">Find us on</div>
+                <div className="flex flex-wrap gap-3">
+                  {socials
+                    .filter((s) => s.key !== "whatsapp")
+                    .map((s) => (
+                      <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" className="text-lg font-medium link-underline">
+                        {s.label}
+                      </a>
+                    ))}
+                </div>
               </div>
               <div>
                 <div className="label-system mb-3">Availability</div>
@@ -75,38 +89,18 @@ export default function ContactPage() {
             </div>
             <div className="col-span-12 lg:col-start-9 lg:col-span-4 mt-8 lg:mt-0 space-y-6">
               <div>
-                <div className="label-system mb-2">Address</div>
-                <p className="body-large text-[1rem] text-ink">{site.location.address}</p>
+                <div className="label-system mb-2">Based in</div>
+                <p className="body-large text-[1rem] text-ink">{site.location.city}</p>
               </div>
               <div>
-                <div className="label-system mb-2">Nearest</div>
-                <p className="body-large text-[1rem] text-ink">{site.location.station}</p>
+                <div className="label-system mb-2">Time zone</div>
+                <p className="body-large text-[1rem] text-ink">Pakistan Standard Time (UTC+5)</p>
               </div>
               <div>
-                <div className="label-system mb-2">Coordinates</div>
-                <p className="body-large text-[1rem] text-ink tabular">{site.location.coordinates}</p>
+                <div className="label-system mb-2">Clients</div>
+                <p className="body-large text-[1rem] text-ink">{site.location.region}, working remotely</p>
               </div>
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(site.location.address)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex label-system text-ink link-underline"
-              >
-                Get directions →
-              </a>
             </div>
-          </div>
-
-          <div className="relative h-[380px] md:h-[460px] overflow-hidden rounded-2xl border border-line mt-14">
-            <iframe
-              title={`RightNow studio — ${site.location.address}`}
-              src={`https://maps.google.com/maps?q=${site.location.lat},${site.location.lng}&z=15&hl=en&output=embed`}
-              className="absolute inset-0 h-full w-full"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
           </div>
         </div>
       </section>

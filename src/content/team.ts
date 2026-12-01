@@ -8,32 +8,28 @@ export interface Member {
   tone: string;
 }
 
-// TODO(brand): replace with the real RightNow team (name, role, bio, photo).
-// Drop photos into public/media/team/<name>.jpg and set `image`.
+// The RightNow Tech directors. Photos live in public/media/team/.
 export const team: Member[] = [
   {
-    name: "Founder Name",
-    role: "Founder · CEO",
-    bio: "Sets the direction and personally reviews every AI system RightNow ships.",
+    name: "Adam Zeeshan",
+    role: "Founder · Director",
+    image: "/media/team/adam-zeeshan.jpg",
+    bio: "Founded The RightNow Tech and leads every client relationship, from reputation and local visibility to AI and web projects.",
     founder: true,
     tone: "var(--accent)",
   },
   {
-    name: "Team Member",
-    role: "AI & Backend Engineer",
-    bio: "Builds the agents, model pipelines, and backends that power client systems.",
+    name: "Muhammad Shehzad",
+    role: "Director",
+    image: "/media/team/muhammad-shehzad.jpg",
+    bio: "Director at The RightNow Tech.",
     tone: "var(--accent-2)",
   },
   {
-    name: "Team Member",
-    role: "Frontend Engineer & Designer",
-    bio: "Turns AI systems into interfaces people actually want to use.",
-    tone: "var(--accent-4)",
-  },
-  {
-    name: "Team Member",
-    role: "Data & Infrastructure Engineer",
-    bio: "Keeps data flowing and infrastructure reliable — pipelines, warehousing, and deploys.",
+    name: "Amjad Nawaz",
+    role: "Director",
+    image: "/media/team/amjad-nawaz.jpg",
+    bio: "Director at The RightNow Tech.",
     tone: "var(--accent-3)",
   },
 ];

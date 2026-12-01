@@ -55,7 +55,7 @@ export function SiteHeader() {
           <div className="shell flex items-center justify-between gap-6" style={{ height: "var(--header-h)" }}>
             <div className="flex items-center gap-7 xl:gap-10 min-w-0">
               <Link href="/" className="flex items-center shrink-0" aria-label={`${site.name} home`} onMouseEnter={() => openMenu("__none")}>
-                <Logo onDark={overDark} className="h-6 md:h-[26px]" />
+                <Logo onDark={overDark} className="h-11 md:h-12" />
               </Link>
 
               <nav className="hidden lg:flex items-center gap-x-5 xl:gap-x-6">

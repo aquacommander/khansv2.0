@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {/* TODO(brand): re-enable <IntroSplash /> once a RightNow intro video exists at public/media/intro.mp4 */}
+        {/* TODO(brand): re-enable <IntroSplash /> once a RightNow Tech intro video exists at public/media/intro.mp4 */}
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

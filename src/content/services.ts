@@ -15,8 +15,23 @@ export interface ServiceCategory {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    slug: "ai-and-automation",
+    slug: "reputation-and-growth",
     index: "01",
+    title: "Reputation & Lead Generation",
+    positioning: "Grow, protect, and succeed online.",
+    description:
+      "Policy-based, ethical work that improves how customers find and judge your business online — an optimized Google Business Profile, a well-managed review presence, and verified B2B leads your sales team can use.",
+    services: [
+      { slug: "google-business-profile", title: "Google Business Profile", description: "Setup, verification, optimization, profile updates, and category optimization for stronger local visibility." },
+      { slug: "google-review-management", title: "Google Review Management", description: "Review monitoring and analysis, professional responses, and policy-based reporting of reviews that break platform rules." },
+      { slug: "online-reputation-management", title: "Online Reputation Management", description: "Build trust and improve your brand's reputation and presence across the major platforms." },
+      { slug: "b2b-lead-generation", title: "B2B Lead Generation", description: "Targeted prospect research, verified contact details, and email and LinkedIn research — delivered as clean, ready-to-use lists." },
+      { slug: "white-label-agency-support", title: "White-Label Agency Support", description: "A reliable delivery partner for agencies and businesses worldwide, working under your brand." },
+    ],
+  },
+  {
+    slug: "ai-and-automation",
+    index: "02",
     title: "AI & Automation",
     positioning: "Production AI systems, not experiments.",
     description:
@@ -35,7 +50,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "saas-and-product",
-    index: "02",
+    index: "03",
     title: "SaaS & Product Development",
     positioning: "From first commit to paying customers.",
     description:
@@ -52,7 +67,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "web-and-mobile",
-    index: "03",
+    index: "04",
     title: "Web & Mobile Applications",
     positioning: "Interfaces engineered like products.",
     description:
@@ -68,7 +83,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "business-systems",
-    index: "04",
+    index: "05",
     title: "Business Systems & Portals",
     positioning: "The systems that run the business.",
     description:
@@ -84,7 +99,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "api-and-integration",
-    index: "05",
+    index: "06",
     title: "API & System Integration",
     positioning: "Making your systems talk.",
     description:
@@ -100,7 +115,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "data-and-reporting",
-    index: "06",
+    index: "07",
     title: "Data Engineering & Reporting",
     positioning: "Decisions grounded in trustworthy data.",
     description:
@@ -116,7 +131,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "cloud-and-devops",
-    index: "07",
+    index: "08",
     title: "Cloud, DevOps & Infrastructure",
     positioning: "Infrastructure that stays boring.",
     description:
@@ -132,7 +147,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "security-engineering",
-    index: "08",
+    index: "09",
     title: "Security Engineering",
     positioning: "Security as an engineering discipline.",
     description:
@@ -147,7 +162,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "design",
-    index: "09",
+    index: "10",
     title: "UI/UX & Product Design",
     positioning: "Design that engineers can build.",
     description:
@@ -162,7 +177,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: "maintenance-and-growth",
-    index: "10",
+    index: "11",
     title: "Maintenance & Growth",
     positioning: "Software is never finished.",
     description:

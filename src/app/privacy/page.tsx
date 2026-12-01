@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How RightNow handles the information you share with us.",
+  description: "How RightNow Tech handles the information you share with us.",
 };
 
 const sections = [

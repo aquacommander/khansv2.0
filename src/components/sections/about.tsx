@@ -50,16 +50,17 @@ export function About() {
         <div className="page-grid mt-10">
           <div className="col-span-12 lg:col-span-9">
             <Reveal variant="blur">
-              <blockquote className="heading-sub font-normal text-ink" style={{ lineHeight: 1.2, letterSpacing: "-0.02em" }}>
-                &ldquo;I started {site.name} because every business deserves AI that
-                works today — not a pilot that stalls for a year. We ship agents in
-                weeks, measure the outcome, and stay accountable after launch.&rdquo;
-              </blockquote>
+              <p className="heading-sub font-normal text-ink" style={{ lineHeight: 1.2, letterSpacing: "-0.02em" }}>
+                {site.name} helps businesses grow, protect, and succeed online —
+                with policy-based, ethical methods focused on long-term results,
+                and a team that stays accountable after the work ships.
+              </p>
               <div className="mt-6 flex items-center gap-4">
                 <span className="h-px w-10" style={{ background: "var(--accent)" }} />
                 <div>
+                  <span className="label-system mr-3" style={{ color: "var(--ink-muted)" }}>Led by</span>
                   <span className="font-semibold tracking-[-0.02em]">{site.founder}</span>
-                  <span className="label-system ml-3" style={{ color: "var(--accent)" }}>Founder</span>
+                  <span className="label-system ml-3" style={{ color: "var(--accent)" }}>Founder &amp; CEO</span>
                 </div>
               </div>
             </Reveal>
@@ -68,7 +69,7 @@ export function About() {
 
         {/* Compact roster */}
         <div className="mt-14">
-          <TeamRoster members={team} columns={4} />
+          <TeamRoster members={team} columns={3} />
         </div>
       </div>
 

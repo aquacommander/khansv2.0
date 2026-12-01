@@ -4,6 +4,10 @@ import { useState } from "react";
 import { Arrow } from "@/components/ui/primitives";
 
 const PROJECT_TYPES = [
+  "Google Business Profile",
+  "Reviews & reputation",
+  "B2B lead generation",
+  "White-label support",
   "LLM & agents",
   "RAG / knowledge base",
   "Computer vision",

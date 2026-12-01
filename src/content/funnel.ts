@@ -1,5 +1,5 @@
 /**
- * The RightNow qualifier funnel.
+ * The RightNow Tech qualifier funnel.
  *
  * Replaces the "contact us" black hole: instead of a blank message box we
  * interview the visitor, score them, and recommend the engagement that fits.

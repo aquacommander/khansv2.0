@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================
-   RIGHTNOW — Design tokens
+   RIGHTNOW TECH — Design tokens
    Editorial / engineering-console visual system.
    ============================================================ */
 
@@ -22,12 +22,12 @@
   --inverse-line: rgba(243, 242, 238, 0.16);
 
   /* Accent palette — used to differentiate buttons, cards, and sections */
-  --accent: #cb5a2c;          /* terracotta — primary CTA */
-  --accent-hover: #b34a20;
-  --accent-ink: #fdf6f1;
-  --accent-soft: rgba(203, 90, 44, 0.12);
-  --accent-2: #3a6ea5;        /* blue — secondary */
-  --accent-2-soft: rgba(58, 110, 165, 0.12);
+  --accent: #f26a1b;          /* RightNow Tech orange — primary CTA */
+  --accent-hover: #d9560c;
+  --accent-ink: #fff8f3;
+  --accent-soft: rgba(242, 106, 27, 0.12);
+  --accent-2: #0a52e8;        /* RightNow Tech blue — secondary */
+  --accent-2-soft: rgba(10, 82, 232, 0.12);
   --accent-3: #4f7d59;        /* green — tertiary / status */
   --accent-3-soft: rgba(79, 125, 89, 0.12);
   --accent-4: #7a5ea8;        /* violet — quaternary */

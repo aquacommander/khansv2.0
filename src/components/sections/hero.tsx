@@ -68,7 +68,7 @@ export function Hero() {
             <span className="h-1.5 w-1.5 rounded-full pulse-dot" style={{ background: "var(--status)" }} />
             {site.availability}
           </span>
-          <span>AI Agency · Agents · Automation</span>
+          <span>Reputation · Leads · AI · Web</span>
           <span className="hidden sm:inline" style={{ color: "var(--inverse-muted)" }}>
             Est. 2026 — {site.version} · Operational
           </span>
@@ -76,10 +76,10 @@ export function Hero() {
 
         {/* Display headline */}
         <h1 className="heading-display">
-          <Masked i={0}>AI AGENTS,</Masked>
+          <Masked i={0}>GROW. PROTECT.</Masked>
           <Masked i={1}>
             <span className="italic-accent" style={{ fontWeight: 400, color: "var(--accent)" }}>
-              that deliver
+              succeed online
             </span>
           </Masked>
           <Masked i={2}>RIGHT NOW.</Masked>
@@ -94,9 +94,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
           >
             <p className="body-large" style={{ color: "rgba(243,242,238,0.82)" }}>
-              {site.name} designs, builds, and runs AI agents and automations for
-              your business — live in weeks, measured on real outcomes, and
-              supported in production.
+              {site.legalName} helps businesses grow, protect, and succeed
+              online — Google Business Profile and reputation management, B2B
+              lead generation, and AI, web, and cloud solutions. {site.tagline}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <ButtonLink href="/start" variant="accent">

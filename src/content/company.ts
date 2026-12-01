@@ -9,11 +9,11 @@ export interface CompanyPage {
 export const companyPages: CompanyPage[] = [
   {
     slug: "about",
-    title: "About RightNow",
+    title: "About RightNow Tech",
     tagline: "Who we are",
     lead: "A studio building intelligence as infrastructure — founded on the belief that AI is an engineering discipline, not a demo.",
     body: [
-      "RightNow is a small, senior team led by our founder. We build production-grade AI systems, data platforms, and software products for teams who need something that works, ships, and holds up after launch.",
+      "RightNow Tech is a small, senior team led by our founder. We build production-grade AI systems, data platforms, and software products for teams who need something that works, ships, and holds up after launch.",
       "We work in tight, measured loops. Every engagement runs through the RightNow BuildLoop, produces artifacts you can see, and ends with documentation and runbooks so your team owns the result.",
     ],
   },

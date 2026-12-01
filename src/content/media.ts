@@ -10,6 +10,7 @@ export interface Art {
 
 // Discipline (service category) visuals
 export const categoryArt: Record<string, Art> = {
+  "reputation-and-growth": { variant: "bars", tone: "#f26a1b" },
   "ai-and-automation": { variant: "circuit", tone: "#5f8a70", src: "/media/services/ai-and-automation.jpg" },
   "saas-and-product": { variant: "grid", tone: "#6b7280", src: "/media/services/saas-and-product.jpg" },
   "web-and-mobile": { variant: "device", tone: "#8a6f6f", src: "/media/services/web-and-mobile.jpg" },

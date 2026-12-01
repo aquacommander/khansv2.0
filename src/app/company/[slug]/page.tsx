@@ -87,7 +87,7 @@ export default async function CompanySubPage({
                 The roster
               </div>
             </Reveal>
-            <TeamRoster members={team} columns={4} />
+            <TeamRoster members={team} columns={3} />
           </div>
         )}
       </div>

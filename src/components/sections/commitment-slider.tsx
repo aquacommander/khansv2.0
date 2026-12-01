@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 const SLIDE_MS = 5200;
 
 const themes: { accent: string; variant: ArtVariant; tone: string }[] = [
-  { accent: "var(--accent)", variant: "orbit", tone: "#cb5a2c" },
-  { accent: "var(--accent-2)", variant: "circuit", tone: "#3a6ea5" },
+  { accent: "var(--accent)", variant: "orbit", tone: "#f26a1b" },
+  { accent: "var(--accent-2)", variant: "circuit", tone: "#0a52e8" },
   { accent: "var(--accent-4)", variant: "bars", tone: "#7a5ea8" },
 ];
 

@@ -39,7 +39,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="flex items-center justify-between shrink-0" style={{ height: "var(--header-h)" }}>
-            <Logo onDark className="h-6" />
+            <Logo onDark className="h-11" />
             <button onClick={onClose} className="label-system text-inverse-text" aria-label="Close menu">
               Close ×
             </button>

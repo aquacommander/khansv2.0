@@ -2,7 +2,6 @@ import Link from "next/link";
 import { footerColumns, site, socials } from "@/content/site";
 import { Arrow } from "@/components/ui/primitives";
 import { Logo } from "@/components/ui/logo";
-import { SocialIcon } from "@/components/ui/social-icons";
 import { LocationClock } from "./location-clock";
 
 export function SiteFooter() {
@@ -12,10 +11,11 @@ export function SiteFooter() {
         <div className="page-grid gap-y-14">
           {/* Brand + signal */}
           <div className="col-span-12 lg:col-span-6">
-            <Logo onDark className="h-9 mb-6 text-2xl" />
+            <Logo onDark className="h-24 mb-6" />
             <p className="body-large max-w-md" style={{ color: "var(--inverse-muted)" }}>
-              {site.tagline} A studio building AI systems, data platforms, and
-              software that hold up in production.
+              {site.tagline} We help businesses grow, protect, and succeed
+              online — from reputation and local visibility to AI, web, and
+              cloud solutions.
             </p>
 
             <form
@@ -34,23 +34,26 @@ export function SiteFooter() {
               </button>
             </form>
 
-            {/* Social */}
-            <div className="mt-10 flex items-center gap-3">
+            {/* Contact + profiles */}
+            <div className="mt-10 flex flex-col gap-2 text-[0.95rem]">
+              <a href={`mailto:${site.email}`} className="link-underline w-fit">
+                {site.email}
+              </a>
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="link-underline w-fit">
+                {site.phone} · WhatsApp
+              </a>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {socials.map((s) => (
                 <a
                   key={s.key}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-0.5"
+                  className="label-system rounded-full border px-4 py-2 transition-all duration-300 hover:-translate-y-0.5 hover:text-[color:var(--inverse-text)]"
                   style={{ borderColor: "var(--inverse-line)", color: "var(--inverse-muted)" }}
                 >
-                  <SocialIcon
-                    name={s.key}
-                    className="h-[15px] w-[15px] transition-colors duration-300 group-hover:text-[color:var(--inverse-text)]"
-                  />
+                  {s.label}
                 </a>
               ))}
             </div>

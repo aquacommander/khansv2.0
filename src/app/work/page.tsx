@@ -14,12 +14,12 @@ const hasWork = projects.length > 0;
 export const metadata: Metadata = hasWork
   ? {
       title: "Client Work",
-      description: "Systems RightNow has built for clients across AI, data, and software.",
+      description: "Systems RightNow Tech has built for clients across AI, data, and software.",
     }
   : {
       title: "Work & Founding Clients",
       description:
-        "RightNow is a new AI agency. Try our live AI demos, see exactly how we work, and apply to be one of our founding clients.",
+        "RightNow Tech is a new agency. Try our live AI demos, see exactly how we work, and apply to be one of our founding clients.",
     };
 
 export default function WorkPage() {
@@ -30,7 +30,7 @@ export default function WorkPage() {
           eyebrow="Work"
           index="Work"
           titleLines={["Our first case", "studies start here."]}
-          lead="RightNow is new, so instead of borrowed logos or made-up numbers, here's what you can check for yourself today, and how we'll earn our case studies with our first clients."
+          lead="RightNow Tech is new, so instead of borrowed logos or made-up numbers, here's what you can check for yourself today, and how we'll earn our case studies with our first clients."
         />
         <FoundingClients index="Proof" />
         <ProjectCTA />

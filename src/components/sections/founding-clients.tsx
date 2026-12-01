@@ -7,7 +7,7 @@ import { SplitHeading } from "@/components/motion/split-heading";
 const TONES = ["var(--accent)", "var(--accent-2)", "var(--accent-3)", "var(--accent-4)"];
 
 /**
- * Honest stand-in for case studies while RightNow is new: proof a visitor can
+ * Honest stand-in for case studies while RightNow Tech is new: proof a visitor can
  * check today, plus the Founding Client Program.
  */
 export function FoundingClients({ index = "Work / 05", headingAs = "h2" }: { index?: string; headingAs?: "h1" | "h2" }) {
