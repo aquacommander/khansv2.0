@@ -59,7 +59,10 @@ export const navMenus: NavMenu[] = [
     href: "/resources",
     type: "columns",
     intro: { eyebrow: "Resources", title: "Practical guides, no hype.", viewAll: { label: "All resources", href: "/resources" } },
-    links: resources.map((r) => ({ label: r.title, href: `/resources/${r.slug}`, blurb: r.category })),
+    links: [
+      { label: "Tech Blog", href: "/blog", blurb: "AI, web, cloud & automation" },
+      ...resources.map((r) => ({ label: r.title, href: `/resources/${r.slug}`, blurb: r.category })),
+    ],
   },
   {
     key: "company",

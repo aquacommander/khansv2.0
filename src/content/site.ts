@@ -78,6 +78,7 @@ export const footerColumns = [
       { label: "About", href: "/company/about" },
       { label: "Industries", href: "/industries" },
       { label: "Resources", href: "/resources" },
+      { label: "Tech Blog", href: "/blog" },
       { label: "Careers", href: "/company/careers" },
       { label: "Contact", href: "/contact" },
     ],

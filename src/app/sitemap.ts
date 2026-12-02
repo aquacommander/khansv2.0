@@ -7,6 +7,7 @@ import { projects } from "@/content/work";
 import { industries } from "@/content/industries";
 import { companyPages } from "@/content/company";
 import { resources } from "@/content/resources";
+import { activeCategories, categorySlug, getPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/demo-lab",
     "/work",
     "/resources",
+    "/blog",
     "/company",
     "/start",
     "/contact",
@@ -44,6 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   resources.forEach((r) =>
     routes.push({ url: `${base}/resources/${r.slug}`, lastModified: new Date(r.date) }),
   );
+
+  getPosts().forEach((p) =>
+    routes.push({ url: `${base}/blog/${p.slug}`, lastModified: new Date(p.date) }),
+  );
+  activeCategories().forEach((c) => routes.push({ url: `${base}/blog/category/${categorySlug(c)}` }));
 
   return routes;
 }
