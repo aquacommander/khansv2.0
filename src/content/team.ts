@@ -13,7 +13,7 @@ export const team: Member[] = [
   {
     name: "Adam Zeeshan",
     role: "Founder · Director",
-    image: "/media/team/adam-zeeshan.jpg",
+    image: "/media/team/adam-zeeshan-v2.jpg",
     bio: "Founded The RightNow Tech and leads every client relationship, from reputation and local visibility to AI and web projects.",
     founder: true,
     tone: "var(--accent)",
