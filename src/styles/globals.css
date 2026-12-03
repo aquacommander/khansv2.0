@@ -102,8 +102,8 @@ a {
    utilities (utilities layer) can override them when combined. */
 @layer components {
   .heading-display {
-    font-size: clamp(3.4rem, 11vw, 11rem);
-    line-height: 0.86;
+    font-size: clamp(2.6rem, 7vw, 7.25rem);
+    line-height: 0.92;
     letter-spacing: -0.055em;
     font-weight: 600;
     margin: 0;
