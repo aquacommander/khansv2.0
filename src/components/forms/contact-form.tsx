@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Arrow } from "@/components/ui/primitives";
 import { sendLeadViaWeb3Forms } from "@/lib/web3forms";
+import { site } from "@/content/site";
 
 const PROJECT_TYPES = [
   "Google Business Profile",
@@ -152,7 +153,11 @@ export function ContactForm() {
       </div>
       {status === "error" && (
         <p className="label-system text-status">
-          Something went wrong. Please try again or email us directly.
+          Something went wrong. Please try again or email us at{" "}
+          <a href={`mailto:${site.email}`} className="link-underline text-ink">
+            {site.email}
+          </a>
+          .
         </p>
       )}
     </form>

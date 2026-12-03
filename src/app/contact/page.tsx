@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, socials } from "@/content/site";
+import { site } from "@/content/site";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -51,18 +51,6 @@ export default function ContactPage() {
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lg font-medium link-underline">
                   Message us on WhatsApp
                 </a>
-              </div>
-              <div>
-                <div className="label-system mb-3">Find us on</div>
-                <div className="flex flex-wrap gap-3">
-                  {socials
-                    .filter((s) => s.key !== "whatsapp")
-                    .map((s) => (
-                      <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" className="text-lg font-medium link-underline">
-                        {s.label}
-                      </a>
-                    ))}
-                </div>
               </div>
               <div>
                 <div className="label-system mb-3">Availability</div>
